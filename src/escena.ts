@@ -255,8 +255,12 @@ export function montar(lienzo: HTMLCanvasElement, reducido: boolean): Escena | n
    * su distancia mide 334 (medido), como cuando la escena ocupaba la portada
    * entera, y se sale un poco por arriba y por abajo: por eso la máscara
    * difumina por los dos lados y no solo por abajo.
+   *
+   * El 2026-12-07 la fila pasó a 270–360 px y la cámara al 52 %: el pueblo se
+   * sale por los lados y se funde, como en el ordenador, en vez de verse
+   * entero como un disco pequeño («queda muy comprimido»).
    */
-  const ZOOM_MOVIL = 0.66;
+  const ZOOM_MOVIL = 0.52;
   /**
    * Y sube el encuadre un 23,2 % del alto. El pueblo no cae en el centro del
    * lienzo —la cámara lo mira desde arriba y en picado—, y al acercarla se
@@ -373,15 +377,18 @@ export function montar(lienzo: HTMLCanvasElement, reducido: boolean): Escena | n
     // 0,2 era el apaño de cuando en el móvil siempre había contador, y en el
     // teléfono se comía 42 de los 211 px de la fila —justo los que faltaban
     // para que cupieran dos fichas—.
-    const techo = contador ? contador.bottom - r.top : 0;
+    // En el teléfono el contador va abajo, al pie del pueblo (2026-12-07): ahí
+    // no marca el techo sino el suelo de la franja.
+    const abajo = contador ? contador.top - r.top > alto / 2 : false;
+    const techo = contador && !abajo ? contador.bottom - r.top : 0;
     // Tope en el borde del lienzo: en el móvil el pueblo ya no está debajo del
     // texto, sino en su propia fila encima, así que el titular cae fuera y sin
     // el tope la franja se salía por abajo con las fichas dentro.
-    const suelo = Math.min(titulo ? titulo.top - r.top : alto * 0.8, alto);
+    const suelo = Math.min(titulo ? titulo.top - r.top : alto * 0.8, alto, contador && abajo ? contador.top - r.top : alto);
     // El aire de arriba guarda el contador; cuando no se pinta —el teléfono—
     // basta con no pegar la tarjeta al borde, y esos 20 px de más son los que
     // dejan cabar dos fichas en vez de una.
-    franja = { y0: techo + altoTarjeta() + (contador ? AIRE : 10), y1: suelo - AIRE };
+    franja = { y0: techo + altoTarjeta() + (contador && !abajo ? AIRE : 10), y1: suelo - (abajo ? 16 : AIRE) };
   };
   const base = () =>
     ancho >= 1280

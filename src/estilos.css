@@ -575,8 +575,34 @@ button {
    caja. Lo que cuenta —que lee Google Maps y cuántos no tienen web— lo dicen
    igual las fichas que se encienden y la frase de debajo del titular. De 768
    para arriba se queda, que ahí hay sitio de sobra. */
+/* Volvió el 2026-12-07, pero al pie del pueblo y no encima: es lo que dice que
+   esos puntos son negocios de Google Maps, y sin él la escena era una mancha
+   de puntos con dos tarjetas (él: «no transmite tanto como en ordenador»).
+   Centrado, en una pastilla, con sus dos líneas en una. */
 @media (max-width: 767px) {
   .escaneo {
+    left: 50%;
+    right: auto;
+    top: auto;
+    bottom: 6px;
+    translate: -50% 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .escaneo-lugar,
+  .escaneo-cifras {
+    font-size: 0.8125rem;
+  }
+  .escaneo-cifras {
+    gap: 10px;
+  }
+  /* En una línea no cabe la frase entera: queda «Madrid», y el pin ya dice
+     que es un sitio del mapa. */
+  .escaneo-verbo {
     display: none;
   }
 }
@@ -670,6 +696,32 @@ button {
   }
   .hero-contenido {
     grid-row: 2;
+  }
+}
+/* En el teléfono, más alto y difuminado también por los lados (2026-12-07).
+   En 210 px el pueblo cabía entero y se veía el disco: una mancha redonda con
+   dos tarjetas encima. Con la cámara más cerca se sale por los lados, como en
+   el ordenador, y se lee como lo que es, un pueblo entero de negocios. */
+/* El difuminado va en el lienzo y no en la escena entera: el contador vive al
+   pie de la escena y con la máscara en el contenedor salía borrado. */
+@media (max-width: 767px) {
+  .hero {
+    grid-template-rows: clamp(270px, 84vw, 360px) auto;
+    row-gap: 22px;
+  }
+  .hero-escena {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .hero-escena canvas {
+    -webkit-mask-image:
+      linear-gradient(180deg, transparent 0, #000 12%, #000 88%, transparent 100%),
+      linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(180deg, transparent 0, #000 12%, #000 88%, transparent 100%),
+      linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%);
+    mask-composite: intersect;
   }
 }
 /* En una tableta sí sobra alto, así que la portada vuelve a llenar la pantalla
