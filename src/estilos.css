@@ -592,10 +592,15 @@ button {
     padding: 7px 14px;
     border-radius: 999px;
     white-space: nowrap;
+    /* Con left: 50% su ancho disponible es media escena, y el motor del
+       iPhone (Safari y Chrome allí) encogía «Madrid» hasta meterlo debajo
+       de las cifras. Mide lo que mide su texto, y nada se encoge. */
+    width: max-content;
   }
   .escaneo-lugar,
   .escaneo-cifras {
     font-size: 0.8125rem;
+    flex-shrink: 0;
   }
   .escaneo-cifras {
     gap: 10px;
