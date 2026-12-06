@@ -720,30 +720,32 @@ button {
   transform-origin: 50% 0%;
   will-change: transform;
 }
-/* En el móvil la ventana entera no se ve: son 1.400 px de app metidos en 358,
-   un 26 %, con el texto de la interfaz a 3,4 px. Medido a 390×844.
-   Así que ahí se enseña una sola tarjeta de la app —«Escaneos recientes», que
-   es la que cuenta algo sola: qué se buscó, cuándo y cuántos salieron— y se
-   recorta por sus propios bordes, de modo que no hay ninguna palabra partida
-   ni ningún campo a medias. Sale al 70 % del tamaño que tiene en la app.
+/* En el móvil la ventana entera no se ve: son 1.600 px de app metidos en 358,
+   con el texto de la interfaz a 3 px. Así que ahí se enseña un trozo de la
+   pantalla Hoy, recortado por sus propios bordes, sin ninguna palabra partida.
+   Es la columna de la derecha: «Últimos 30 días», «Próximos siete días» y
+   «Últimas respuestas», que se entienden solas. Sale al 80 % de su tamaño.
    Se hace desplazando la imagen de siempre dentro del marco, que ya recorta,
-   y no con un recorte nuevo: para eso `capturas.mjs` tiene que compilar la
-   app y fotografiarla entera, y esto es una sola imagen.
-   Los porcentajes del `translate` son del propio tamaño de la imagen, así que
-   se leen como lo que son: la esquina de la tarjeta dentro de la captura,
-   336/1600 de ancho y 550/980 de alto. */
+   y no con un recorte nuevo. Las medidas son píxeles de la captura de 3840 ×
+   2746 (`fuentes/capturas/hoy-claro.png`): las tres tarjetas van de x 2736 a
+   3728 y de y 328 a 1405, y se dejan 40 px de aire alrededor. Así que el
+   marco enseña 1072 × 1157, la imagen mide 3840/1072 del marco, y el
+   `translate` (en % de la propia imagen) lleva la esquina 2696, 288 al origen.
+   Si se rehacen las capturas y Hoy cambia, estas cifras se vuelven a medir:
+   la portada del 07/12 enseñaba palabras partidas porque apuntaban a una
+   tarjeta de una captura anterior. */
 @media (max-width: 767px) {
   .escaparate-ventana {
     position: relative;
-    aspect-ratio: 580 / 388;
+    aspect-ratio: 1072 / 1157;
   }
   .escaparate-ventana img {
     position: absolute;
     top: 0;
     left: 0;
-    width: 275.9%;
+    width: 358.21%;
     max-width: none;
-    transform: translate(-21%, -56.1%);
+    transform: translate(-70.21%, -10.49%);
   }
 }
 
