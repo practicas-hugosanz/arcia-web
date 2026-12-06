@@ -334,8 +334,9 @@ button {
   gap: 24px;
   height: 48px;
 }
+/* Logo nuevo (2026-12-06): más apaisado, 4,14 : 1. Mismo alto que el de antes. */
 .nav-marca img {
-  width: 108px;
+  width: 149px;
   height: auto;
 }
 /* 44 px de zona de toque, sin mover el logo. */
@@ -2616,7 +2617,7 @@ body[data-pagina="tus-datos"] .otras-lista [data-pagina="tus-datos"] {
   gap: 16px 32px;
 }
 .pie-fila img {
-  width: 84px;
+  width: 116px;
   height: auto;
 }
 /* Una caja de verdad para el logo. Con el `display: contents` que llevan
