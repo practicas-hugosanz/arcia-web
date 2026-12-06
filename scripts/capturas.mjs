@@ -210,9 +210,10 @@ try {
     let altoDeLaVista = null;
     for (const tema of TEMAS) {
       await abrir(vista, tema, altoDeLaVista ?? ALTO);
-      // El alto limpio más cercano a 1000: 1000, 998, 1002… hasta ±140.
+      // El alto limpio más cercano a 1000: 1000, 998, 1002… hasta ±200 (Hoy, sin
+      // versalitas desde la 1.16.6, ya no cabía en ±140).
       let elegido = altoDeLaVista;
-      for (let d = 0; d <= 140 && elegido === null; d += 2) {
+      for (let d = 0; d <= 200 && elegido === null; d += 2) {
         for (const alto of d ? [ALTO - d, ALTO + d] : [ALTO]) {
           await cdp("Emulation.setDeviceMetricsOverride", { width: ANCHO, height: alto, deviceScaleFactor: DENSIDAD, mobile: false });
           await espera(120);

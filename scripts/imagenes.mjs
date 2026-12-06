@@ -78,20 +78,20 @@ for (const nombre of NOMBRES_RECORTE) {
   }
 }
 
-// Logotipos: el PNG grande para los datos estructurados y la tarjeta social,
-// y WebP a 2x para la cabecera (se pinta a 132×44).
-for (const nombre of ["arcia-logo", "arcia-logo-oscuro"]) {
-  const origen = resolve(APP, `src/assets/${nombre}.png`);
-  await sharp(origen).resize({ width: 264 }).webp({ quality: 90 }).toFile(resolve(SALIDA, `img/${nombre}.webp`));
-  copyFileSync(origen, resolve(SALIDA, `img/${nombre}.png`));
+// Logotipos, del logo nuevo (2026-12-06) en `logo-nuevo/`: el PNG grande para
+// los datos estructurados y la tarjeta social, y WebP a 2x para la cabecera
+// (se pinta a 149 px de ancho). Los PNG viejos de `src/assets/` ya no valen:
+// leerlos devolvía el logo de antes.
+for (const [nombre, svg] of [["arcia-logo", "arcia-logotipo-claro"], ["arcia-logo-oscuro", "arcia-logotipo-oscuro"]]) {
+  const origen = await sharp(resolve(APP, `logo-nuevo/${svg}.svg`), { density: 300 }).resize({ width: 1242 }).png().toBuffer();
+  await sharp(origen).resize({ width: 364 }).webp({ lossless: true }).toFile(resolve(SALIDA, `img/${nombre}.webp`));
+  writeFileSync(resolve(SALIDA, `img/${nombre}.png`), origen);
 }
 
-// Iconos. La A suelta para la pestaña (cae sobre el gris del navegador, claro
-// u oscuro, y el cian se ve en los dos); el cuadrado con suelo propio para el
-// móvil y el manifiesto, que lo ponen sobre fondos ajenos.
-const a = resolve(APP, "src/assets/arcia-a.png");
-const marca = resolve(APP, "src/assets/arcia-marca.png");
-const png32 = await sharp(a).resize(32, 32).png().toBuffer();
+// Iconos: el símbolo, sin fondo, en su cuadrado. El cian se ve sobre el gris
+// del navegador, claro u oscuro, y sobre los fondos del móvil.
+const marca = await sharp(resolve(APP, "logo-nuevo/arcia-icono.svg"), { density: 600 }).resize(1024, 1024).png().toBuffer();
+const png32 = await sharp(marca).resize(32, 32).png().toBuffer();
 writeFileSync(resolve(SALIDA, "favicon-32.png"), png32);
 await sharp(marca).resize(180, 180).png().toFile(resolve(SALIDA, "apple-touch-icon.png"));
 await sharp(marca).resize(192, 192).png().toFile(resolve(SALIDA, "icono-192.png"));

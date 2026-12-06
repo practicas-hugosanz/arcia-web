@@ -356,6 +356,18 @@
         window.__filtros = (window.__filtros || []).concat([args && args.filter]);
         return filtrar((args && args.filter) || {});
       }
+      // «13 gimnasios a menos de 1 km», desde la 1.17.0: inventado, como el resto.
+      if (cmd === "competencia_cercana") {
+        const plurales = {
+          "Peluquería": "peluquerías", "Taller mecánico": "talleres mecánicos", "Floristería": "floristerías",
+          "Restaurante": "restaurantes", "Dentista": "dentistas", "Carpintería": "carpinterías",
+          "Autoescuela": "autoescuelas", "Panadería": "panaderías", "Fisioterapeuta": "fisioterapeutas",
+        };
+        const lead = leads.find((l) => l.id === (args && args.id));
+        if (!lead || !plurales[lead.category]) return null;
+        const cuantos = 3 + ((lead.id * 7) % 12);
+        return { cuantos, texto: `${cuantos} ${plurales[lead.category]} a menos de 1 km` };
+      }
       if (cmd === "is_hunting_emails") return null;
       if (cmd === "is_sending_email") return false;
       if (cmd.startsWith("plugin:event|")) return n++;
