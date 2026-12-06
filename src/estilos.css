@@ -928,12 +928,36 @@ button {
   .frente-tabla tbody th {
     font-size: 0.9375rem;
   }
+  /* Las tres cabeceras en un renglón, a la misma altura y del mismo tamaño:
+     «Buscadores de leads» partía en dos y «Arcia», más grande, quedaba más
+     alta (él, 2026-12-07). El «de leads» lo explica la nota de debajo, y el
+     lector de pantalla lo sigue leyendo. */
+  .frente-tabla thead td,
+  .frente-tabla tbody th {
+    width: 34%;
+  }
+  /* «Buscadores» mide 72 px a 13 px y la columna, 72 a 360 px de pantalla: la
+     letra baja con el ancho para que quepa también en un móvil de 320. */
   .frente-tabla thead th {
-    font-size: 0.8125rem;
+    padding: 16px 0 12px;
+    font-size: clamp(0.6875rem, 3.4vw, 0.8125rem);
     line-height: 1.25;
+    white-space: nowrap;
+    vertical-align: baseline;
   }
   .frente-tabla thead .frente-arcia {
-    font-size: 1rem;
+    font-size: clamp(0.75rem, 3.8vw, 0.875rem);
+    border-radius: 14px 14px 0 0;
+  }
+  .frente-tabla tbody tr:last-child .frente-arcia {
+    border-radius: 0 0 14px 14px;
+  }
+  .frente-largo {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
   .frente-tabla td[data-m="parte"] small {
     font-size: 0.75rem;
