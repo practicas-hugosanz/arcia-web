@@ -2218,6 +2218,9 @@ button {
 .local-lista li {
   display: grid;
   gap: 14px;
+  /* Sin esto la tarjeta corta de una fila repartía el alto de la larga entre
+     el icono y el texto, y el título se quedaba a media altura. */
+  align-content: start;
 }
 .local-lista li > .i {
   width: 44px;
