@@ -372,7 +372,12 @@ function arcia(): Plugin {
           .replace(/<img data-recorte="([\w-]+)"([^>]*)>/g, (_, nombre, resto) => {
             const medida = m.recortes[nombre];
             if (!medida) throw new Error(`Falta el recorte «${nombre}»: ejecuta scripts/imagenes.mjs`);
-            return imagen("app", nombre, medida, resto);
+            // Un recorte no pasa de 1,15 veces su tamaño en la app (se capturan
+            // a 2,4 píxeles por punto): estirado a toda la columna, la bandeja
+            // de Correos salía con la letra a 18 px, más grande que el texto
+            // de la página, y la ficha de Verificación igual.
+            const tope = Math.round((medida.width / 2.4) * 1.15);
+            return imagen("app", nombre, medida, `${resto} style="max-width:${tope}px"`);
           });
         if (salida.includes("<!--datos-estructurados-->")) {
           salida = salida.replace("<!--datos-estructurados-->", datosEstructurados(salida, pagina));

@@ -39,6 +39,36 @@ if (nav) {
   });
 }
 
+/* --- El desplegable de «Cómo funciona» ------------------------------------ */
+// Con ratón lo abre el CSS al pasar; esto es para el dedo y el teclado. Se
+// cierra al pulsar fuera, con Escape y cuando el foco sale del grupo.
+for (const grupo of document.querySelectorAll<HTMLElement>("[data-desplegable]")) {
+  const boton = grupo.querySelector<HTMLButtonElement>(".nav-abrir");
+  if (!boton) continue;
+  const poner = (abierto: boolean) => {
+    grupo.toggleAttribute("data-abierto", abierto);
+    boton.setAttribute("aria-expanded", String(abierto));
+  };
+  boton.addEventListener("click", () => poner(!grupo.hasAttribute("data-abierto")));
+  document.addEventListener("click", (e) => {
+    if (!grupo.contains(e.target as Node)) poner(false);
+  });
+  grupo.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && grupo.hasAttribute("data-abierto")) {
+      poner(false);
+      boton.focus();
+    }
+  });
+  grupo.addEventListener("focusout", (e) => {
+    if (!grupo.contains(e.relatedTarget as Node | null)) poner(false);
+  });
+  // La página en la que se está, marcada.
+  const aqui = location.pathname.replace(/\.html$/, "").replace(/\/$/, "");
+  for (const a of grupo.querySelectorAll<HTMLAnchorElement>(".nav-panel a")) {
+    if (a.getAttribute("href") === aqui) a.setAttribute("aria-current", "page");
+  }
+}
+
 const mm = gsap.matchMedia();
 
 /**

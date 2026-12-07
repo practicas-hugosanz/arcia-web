@@ -7,7 +7,20 @@
           </picture>
         </a>
         <nav class="nav-enlaces" aria-label="Principal">
-          <a href="/como-funciona">Cómo funciona</a>
+          <div class="nav-grupo" data-desplegable>
+            <button type="button" class="nav-abrir" aria-expanded="false" aria-controls="nav-funciones">
+              Cómo funciona<i data-i="caret-down"></i>
+            </button>
+            <div class="nav-panel" id="nav-funciones">
+              <ul>
+                <li><a href="/como-funciona"><i data-i="path"></i><span><b>Cómo funciona</b><small>El recorrido, paso a paso</small></span></a></li>
+                <li><a href="/verificacion"><i data-i="shield-check"></i><span><b>Verificación</b><small>Cómo sabe que no tienen web</small></span></a></li>
+                <li><a href="/ia"><i data-i="sparkle"></i><span><b>IA</b><small>Opcional y con tu cuenta</small></span></a></li>
+                <li><a href="/seguimiento"><i data-i="calendar-check"></i><span><b>Llamadas y seguimiento</b><small>Modo llamada, agenda y correos</small></span></a></li>
+                <li><a href="/tus-datos"><i data-i="hard-drives"></i><span><b>Tus datos</b><small>Todo se queda en tu ordenador</small></span></a></li>
+              </ul>
+            </div>
+          </div>
           <a href="/#precio">Precio</a>
           <a href="/#preguntas">Preguntas frecuentes</a>
         </nav>

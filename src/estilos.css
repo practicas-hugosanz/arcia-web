@@ -365,12 +365,135 @@ button {
   color: var(--fg);
   background: color-mix(in oklab, var(--surface-2) 60%, transparent);
 }
+
+/* «Cómo funciona» abre las cinco páginas de funciones, las mismas de «Más
+   sobre Arcia». Con ratón se abre al pasar; con el dedo o el teclado, al
+   pulsar (`data-abierto`, que pone main.ts). */
+.nav-grupo {
+  position: relative;
+}
+.nav-abrir {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--fg-muted);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+.nav-abrir .i {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.25s var(--curva);
+}
+.nav-grupo[data-abierto] .nav-abrir,
+.nav-abrir:hover {
+  color: var(--fg);
+  background: color-mix(in oklab, var(--surface-2) 60%, transparent);
+}
+.nav-grupo[data-abierto] .nav-abrir .i {
+  transform: rotate(180deg);
+}
+/* El panel empieza pegado al botón (el padding hace de puente) para que el
+   ratón no lo cierre al bajar hasta él. */
+.nav-panel {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  padding-top: 10px;
+  translate: -50% 0;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s var(--curva),
+    visibility 0s linear 0.18s;
+}
+.nav-grupo[data-abierto] .nav-panel {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s var(--curva);
+}
+@media (hover: hover) {
+  .nav-grupo:hover .nav-panel {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.18s ease,
+      transform 0.18s var(--curva);
+  }
+  .nav-grupo:hover .nav-abrir .i {
+    transform: rotate(180deg);
+  }
+}
+.nav-panel ul {
+  display: grid;
+  gap: 2px;
+  width: 340px;
+  padding: 8px;
+  border: 1px solid var(--line-soft);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--sombra);
+}
+.nav-enlaces .nav-panel a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  color: var(--fg);
+}
+.nav-enlaces .nav-panel a:hover,
+.nav-enlaces .nav-panel a:focus-visible {
+  background: var(--surface-2);
+}
+.nav-panel a > .i {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--brand-ink);
+}
+.nav-panel b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.nav-panel small {
+  display: block;
+  color: var(--fg-muted);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+.nav-panel a[aria-current="page"] {
+  background: color-mix(in oklab, var(--surface-2) 60%, transparent);
+}
 @media (max-width: 767px) {
   .nav-enlaces {
     display: none;
   }
   .nav-fila > .boton {
     margin-left: auto;
+  }
+}
+/* A 320 px, el logo y «Volver a la portada» de las páginas legales van justos. */
+@media (max-width: 359px) {
+  .nav-fila {
+    gap: 12px;
   }
 }
 
@@ -755,6 +878,7 @@ button {
    transparente: no llevan marco, solo la sombra que siga su forma. */
 .recorte img {
   width: 100%;
+  margin-inline: auto;
   filter: drop-shadow(0 1px 2px rgb(60 50 40 / 0.08)) drop-shadow(0 18px 36px rgb(60 50 40 / 0.14));
 }
 @media (prefers-color-scheme: dark) {
@@ -2003,7 +2127,9 @@ button {
 }
 .ia-lista {
   display: grid;
-  align-content: center;
+  /* La lista entera centrada, con su raya de arriba: centrando solo el
+     contenido, la raya se quedaba arriba del todo con 100 px vacíos debajo. */
+  align-self: center;
   border-top: 1px solid var(--line-soft);
 }
 .ia-lista li {
@@ -2271,9 +2397,26 @@ button {
   .filtros-lista {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+  /* Son siete: el último se quedaba solo en su fila, con dos huecos al lado.
+     Ocupa la fila entera. */
+  .filtros-lista > li:last-child:nth-child(3n + 1) {
+    grid-column: 1 / -1;
+  }
 }
 @media (min-width: 768px) and (max-width: 1023px) {
   .filtros-lista {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .filtros-lista > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+.filtros-lista > li:last-child p {
+  max-width: 72ch;
+}
+/* Son cuatro: a tres columnas la última quedaba sola en su fila. */
+@media (min-width: 768px) {
+  .salidas-lista {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -2393,6 +2536,27 @@ body[data-pagina="tus-datos"] .otras-lista [data-pagina="tus-datos"] {
 .otras-lista a:hover > .i:last-child {
   transform: translateX(3px);
 }
+/* Con varias columnas, el icono y la flecha arriba y el texto debajo, a todo
+   el ancho de la tarjeta: en fila, a cuatro columnas, «Llamadas y
+   seguimiento» se partía en dos líneas y cada tarjeta quedaba de un alto
+   distinto. En el teléfono, con una columna, la fila cabe y ocupa menos. */
+@media (min-width: 768px) {
+  .otras-lista a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: start;
+    gap: 14px 12px;
+    padding: 20px;
+  }
+  .otras-lista a > span {
+    grid-column: 1 / -1;
+  }
+  .otras-lista a > .i:last-child {
+    grid-row: 1;
+    grid-column: 2;
+    margin-left: 0;
+  }
+}
 .otras-lista b {
   display: block;
   font-family: var(--font-display);
@@ -2502,6 +2666,9 @@ body[data-pagina="tus-datos"] .otras-lista [data-pagina="tus-datos"] {
 }
 .precio-rejilla {
   display: grid;
+  /* Una columna que no crece con su contenido: a 320 px la tarjeta pedía 317
+     y empujaba la página 13 px a la derecha. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 40px;
   align-items: center;
 }
@@ -3035,6 +3202,12 @@ body[data-pagina="tus-datos"] .otras-lista [data-pagina="tus-datos"] {
 }
 .legal a {
   color: var(--brand-ink);
+}
+/* Los permisos de Google y los enlaces a las cuentas son direcciones enteras
+   sin espacios: en el móvil ensanchaban la página hasta 94 px. */
+.legal code,
+.legal a {
+  overflow-wrap: anywhere;
 }
 .legal .pendiente {
   padding: 1px 6px;
