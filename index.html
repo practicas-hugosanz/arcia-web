@@ -353,19 +353,30 @@
 
       <section id="preguntas" class="preguntas" aria-labelledby="preguntas-titulo">
         <div class="contenedor preguntas-rejilla">
-          <h2 id="preguntas-titulo" class="titulo-seccion aparece">Preguntas frecuentes</h2>
+          <div class="preguntas-cabeza aparece">
+            <h2 id="preguntas-titulo" class="titulo-seccion">Preguntas frecuentes</h2>
+            <p class="preguntas-contacto">¿No está la tuya? Escríbenos a <a href="mailto:%CORREO%">%CORREO%</a> y te contestamos.</p>
+          </div>
           <div class="faq-lista">
             <details class="faq">
-              <summary>¿Sirve para prospección B2B?<i data-i="caret-down"></i></summary>
-              <div class="faq-respuesta"><p>Es para lo que está hecho. Los negocios que encuentra son empresas —bares, peluquerías, talleres, clínicas— y lo que prepara es la llamada a quien decide. Prospección B2B local y de una en una, con el teléfono delante y sin listas compradas. El correo es para después: el seguimiento a quien ya has llamado o te ha pedido la propuesta.</p></div>
+              <summary>¿Qué hace Arcia exactamente?<i data-i="caret-down"></i></summary>
+              <div class="faq-respuesta"><p>Busca en Google Maps los negocios de un gremio y una ciudad, comprueba uno a uno cuáles no tienen web y te deja cada llamada preparada: teléfono, guion y qué ofrecerle. Después apunta cómo fue, te recuerda a quién volver a llamar y hace el presupuesto. Es prospección B2B local, con negocios reales y sin listas compradas.</p></div>
             </details>
             <details class="faq">
-              <summary>¿De dónde salen los negocios sin web?<i data-i="caret-down"></i></summary>
-              <div class="faq-respuesta"><p>De las fichas de Google Maps del oficio y el municipio que escribes. Arcia aparta las que ya declaran web y, con las demás, busca si tienen una a su nombre: solo te da por bueno lo que ha podido comprobar, y deja aparte lo que no.</p></div>
+              <summary>¿Cómo sabe que un negocio no tiene web?<i data-i="caret-down"></i></summary>
+              <div class="faq-respuesta"><p>No se fía de la ficha de Google. Aparta las que ya declaran web y, con las demás, busca si tienen una a su nombre. Solo te da por bueno lo que ha podido comprobar; lo que no, lo deja aparte para que lo mires tú. <a href="/verificacion">Cómo lo comprueba</a>.</p></div>
+            </details>
+            <details class="faq">
+              <summary>¿Cuántos negocios sin web salen de una búsqueda?<i data-i="caret-down"></i></summary>
+              <div class="faq-respuesta"><p>Depende del gremio y del sitio. «Cafetería» en Murcia dio 49 sin web de 87 fichas; «inmobiliaria» en Alicante, una de 54. Google Maps enseña hasta 120 fichas por búsqueda, y Arcia sigue por códigos postales para pasar de ahí.</p></div>
             </details>
             <details class="faq">
               <summary>¿Solo sirve si vendo páginas web?<i data-i="caret-down"></i></summary>
-              <div class="faq-respuesta"><p>No. Arcia encuentra tres tipos de negocio: los que no tienen web, los que tienen una web mala —no carga, no se ve en el móvil, es un PDF— y los que tienen una web correcta que no deja reservar mesa, pedir o coger cita. Para cada uno te dice qué ofrecerle según su gremio: la web, una carta online con QR, reservas, cita online o pedidos para llevar. Marcas qué vendes tú y solo te propone eso. Luego sacas el presupuesto en PDF y se lo mandas desde la app.</p></div>
+              <div class="faq-respuesta"><p>No. También encuentra negocios con una web mala —no carga, no se ve en el móvil— y con una web que no deja reservar, pedir o coger cita. Marcas lo que vendes (web, carta con QR, reservas, cita online, pedidos) y a cada negocio le propone solo eso, con su guion.</p></div>
+            </details>
+            <details class="faq">
+              <summary>¿Necesito saber de IA o tenerla?<i data-i="caret-down"></i></summary>
+              <div class="faq-respuesta"><p>No. Buscar, comprobar, llamar y hacer el seguimiento funcionan sin IA y sin ninguna clave. La IA es para lo opcional: la web de muestra de cada negocio, el guion a tu medida y los correos. Si la quieres, conectas tu propia cuenta.</p></div>
             </details>
             <details class="faq">
               <summary>¿Tengo que pagar algo aparte?<i data-i="caret-down"></i></summary>
@@ -373,8 +384,20 @@
                 <p>Una cosa que conviene saber antes: sin clave, Arcia lee la página pública de Google Maps sin pasar por su API, algo que los términos de Google no permiten. Si lo usas, el riesgo es tuyo: que Google corte tu conexión un rato o que la búsqueda deje de traer resultados. Con SerpApi no dependes de eso. Está en la cláusula 6 de los términos, que ves antes de pagar.</p></div>
             </details>
             <details class="faq">
+              <summary>¿Dónde se guardan mis negocios y mis llamadas?<i data-i="caret-down"></i></summary>
+              <div class="faq-respuesta"><p>En tu ordenador, con copias automáticas: tu base no pasa por ningún servidor nuestro. Si trabajas en equipo, la base compartida va a la cuenta de Cloudflare de quien la administra, nunca a la nuestra. <a href="/tus-datos">Dónde vive cada cosa</a>.</p></div>
+            </details>
+            <details class="faq">
+              <summary>¿Funciona en Mac?<i data-i="caret-down"></i></summary>
+              <div class="faq-respuesta"><p>De momento no: Arcia es para Windows 10 y 11.</p></div>
+            </details>
+            <details class="faq">
               <summary>¿Por qué Windows avisa al instalar?<i data-i="caret-down"></i></summary>
               <div class="faq-respuesta"><p>Porque el instalador no lleva certificado de firma, un trámite de pago anual. El programa es el mismo con él o sin él. Pulsa «Más información» y luego «Ejecutar de todas formas». Solo pasa al instalar.</p></div>
+            </details>
+            <details class="faq">
+              <summary>¿Y si cambio de ordenador?<i data-i="caret-down"></i></summary>
+              <div class="faq-respuesta"><p>Instalas Arcia en el nuevo y, en la pantalla de activación, abres «Ya pago en otro ordenador». Escribes el correo con el que pagaste, te llega un código y la suscripción pasa al nuevo. No hay que escribir a nadie.</p></div>
             </details>
             <details class="faq">
               <summary>¿Cómo cancelo la suscripción?<i data-i="caret-down"></i></summary>

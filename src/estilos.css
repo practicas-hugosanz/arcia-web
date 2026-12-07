@@ -1024,7 +1024,9 @@ button {
 }
 .frente-tabla th a,
 .precio-garantias a,
-.precio-quien a {
+.precio-quien a,
+.preguntas-contacto a,
+.faq-respuesta a {
   color: var(--fg);
   text-decoration: underline;
   text-decoration-color: var(--line);
@@ -1033,7 +1035,9 @@ button {
 }
 .frente-tabla th a:hover,
 .precio-garantias a:hover,
-.precio-quien a:hover {
+.precio-quien a:hover,
+.preguntas-contacto a:hover,
+.faq-respuesta a:hover {
   text-decoration-color: var(--brand-ink);
 }
 /* En la tabla, nueve filas subrayadas seguidas pesaban más que los ticks: el
@@ -2618,6 +2622,22 @@ body[data-pagina="tus-datos"] .otras-lista [data-pagina="tus-datos"] {
     gap: 80px;
   }
 }
+/* La columna de la izquierda se quedaba en un título solo frente a once
+   preguntas: lleva también a dónde escribir si la tuya no está, y en el
+   ordenador acompaña al bajar por la lista. */
+.preguntas-contacto {
+  margin-top: 16px;
+  max-width: 34ch;
+  color: var(--fg-muted);
+  text-wrap: pretty;
+}
+@media (min-width: 1024px) {
+  .preguntas-cabeza {
+    position: sticky;
+    top: 112px;
+    align-self: start;
+  }
+}
 .faq-lista {
   border-top: 1px solid var(--line-soft);
 }
@@ -2651,6 +2671,10 @@ body[data-pagina="tus-datos"] .otras-lista [data-pagina="tus-datos"] {
   padding-bottom: 24px;
   color: var(--fg-muted);
   max-width: 64ch;
+  text-wrap: pretty;
+}
+.faq-respuesta p + p {
+  margin-top: 12px;
 }
 @media (prefers-reduced-motion: no-preference) {
   .faq::details-content {
