@@ -92,8 +92,20 @@ function imagen(carpeta: string, nombre: string, medida: Medida, resto: string):
   ].join("");
 }
 
+/**
+ * Iconos de la app que no son de Phosphor, para que la web enseñe el mismo
+ * dibujo. «bot» es el robot de Lucide que la app pone a la IA; con el trazo
+ * a 1,5 para que pese lo mismo que los de Phosphor de al lado.
+ */
+const PROPIOS: Record<string, string> = {
+  bot:
+    '<svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' +
+    '<path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>',
+};
+
 /** El SVG de Phosphor, en línea: sin peticiones y sin depender de JavaScript. */
 function icono(nombre: string): string {
+  if (PROPIOS[nombre]) return PROPIOS[nombre];
   const ruta = resolve(RAIZ, `node_modules/@phosphor-icons/core/assets/regular/${nombre}.svg`);
   if (!existsSync(ruta)) throw new Error(`No existe el icono de Phosphor «${nombre}»`);
   return readFileSync(ruta, "utf8")
