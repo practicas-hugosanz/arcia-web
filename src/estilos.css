@@ -932,58 +932,6 @@ button {
 
 /* --- Pruebas y comparación ---------------------------------------------- */
 
-/* Aquí iba «De la ficha de Maps a la llamada»: cinco párrafos que contaban lo
-   mismo que la simulación de debajo. Él lo dijo el 18/11: el hero convence y el
-   resto no. Lo que faltaba para comprar no era otra descripción sino una razón:
-   cifras medidas, lo que cambia frente a hacerlo a mano y las cuentas junto al
-   precio. Sin tarjetas ni círculos numerados, que él ya dijo que parecían de
-   máquina: el peso lo llevan las cifras y la tipografía. Y sin cian, que es solo para
-   el logo y lo que se pulsa. */
-.pruebas {
-  padding-block: clamp(72px, 10vw, 128px) clamp(56px, 8vw, 104px);
-}
-.pruebas-titulo {
-  max-width: 22ch;
-}
-.pruebas-cifras {
-  display: grid;
-  margin-top: clamp(40px, 5vw, 64px);
-  border-top: 1px solid var(--line-soft);
-}
-.pruebas-cifras > div {
-  padding-block: 28px;
-  border-bottom: 1px solid var(--line-soft);
-}
-@media (min-width: 900px) {
-  .pruebas-cifras {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: 56px;
-  }
-  .pruebas-cifras > div {
-    padding-block: 36px 0;
-    border-bottom: 0;
-  }
-}
-.pruebas-cifras dt {
-  font-family: var(--font-display);
-  font-size: clamp(2.75rem, 5vw, 4.25rem);
-  font-weight: 600;
-  letter-spacing: -0.04em;
-  line-height: 1;
-  color: var(--fg);
-}
-.pruebas-cifras dd {
-  max-width: 32ch;
-  margin: 14px 0 0;
-  color: var(--fg-muted);
-  font-size: 1.0625rem;
-  line-height: 1.55;
-  text-wrap: pretty;
-}
-.pruebas .como-mas {
-  margin-top: 28px;
-}
-
 .frente {
   padding-block: clamp(56px, 8vw, 104px) clamp(72px, 10vw, 128px);
 }
