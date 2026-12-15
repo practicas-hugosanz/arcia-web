@@ -183,7 +183,7 @@ function datosEstructurados(html: string, pagina: string): string {
     // Lo que hace, con las palabras con las que se busca. Cada línea sale de
     // una página del sitio: nada aquí que no esté contado y sea verdad.
     featureList: [
-      "Busca negocios en Google Maps por oficio y municipio, en cualquiera de los 8.132 de España",
+      "Busca negocios en Google Maps por sector y municipio, en cualquiera de los 8.132 de España",
       "Comprueba si cada negocio tiene web antes de darlo por bueno, y deja aparte lo que no puede asegurar",
       "Modo llamada con el guion delante y un resultado por tecla",
       "Agenda de seguimientos y citas en tu calendario",

@@ -184,7 +184,7 @@
   "recortes": {
     "horas": {
       "width": 2275,
-      "height": 925,
+      "height": 600,
       "anchos": [
         1138,
         2275
@@ -192,7 +192,7 @@
     },
     "hoy": {
       "width": 2150,
-      "height": 535,
+      "height": 517,
       "anchos": [
         1075,
         2150
@@ -216,7 +216,7 @@
     },
     "bandeja": {
       "width": 1150,
-      "height": 577,
+      "height": 616,
       "anchos": [
         575,
         1150

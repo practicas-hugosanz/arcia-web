@@ -18,7 +18,7 @@ type Estado = "sinweb" | "tieneweb" | "pendiente" | "esperando";
 const CHIP: Record<Estado, string> = {
   sinweb: "Sin web",
   tieneweb: "Tiene web",
-  pendiente: "Pendiente",
+  pendiente: "Sin verificar",
   esperando: "Verificando…",
 };
 
@@ -99,7 +99,7 @@ export function montarSimulacion(raiz: HTMLElement) {
     boton.classList.remove("listo", "pulsado", "cancelar");
     avance.classList.remove("oculto");
     resultado.classList.add("oculto");
-    eyebrow.textContent = "Escaneo";
+    eyebrow.textContent = "Búsqueda";
     fase.textContent = "Esperando una búsqueda";
     ponerAvance(0);
     mensaje.textContent = "Escribe qué negocio buscas y dónde.";
@@ -141,7 +141,7 @@ export function montarSimulacion(raiz: HTMLElement) {
 
       // 2. Google Maps.
       marcarPaso(1);
-      eyebrow.textContent = "Escaneando";
+      eyebrow.textContent = "Buscando";
       fase.textContent = "Preparando";
       mensaje.textContent = "Buscando «Peluquería» en Madrid…";
       quedan.textContent = "calculando el tiempo…";
@@ -185,7 +185,7 @@ export function montarSimulacion(raiz: HTMLElement) {
 
       // 5. El resultado.
       marcarPaso(4);
-      eyebrow.textContent = "Escaneo";
+      eyebrow.textContent = "Búsqueda";
       fase.textContent = "Completado";
       ponerAvance(100);
       mensaje.textContent = "Proceso completado: 16 leads válidos de 24 candidatos";

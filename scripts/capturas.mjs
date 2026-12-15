@@ -20,7 +20,7 @@
 // (`RECORTE=-` ninguno).
 
 import { execSync, spawn } from "node:child_process";
-import { copyFileSync, createReadStream, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { createReadStream, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { dirname, extname, join, resolve } from "node:path";
@@ -42,7 +42,7 @@ const TEMAS = ["claro", "oscuro"];
 const RECORTES = [
   // Más estrecha que la app entera: la web la pone en una celda de 520 px, y a
   // lo ancho de Resultados las barras salían de un dedo de alto.
-  { nombre: "horas", vista: "embudo", titulo: "A qué hora cogen", ancho: 1080 },
+  { nombre: "horas", vista: "embudo", titulo: "A qué hora contestan más", ancho: 1080 },
   { nombre: "hoy", vista: "agenda", titulo: "Hoy" },
   // La ficha de un negocio con web mala: sus fallos y sus señales.
   { nombre: "suweb", vista: "leads", pulsar: ["Web mala", "Asador Casa Julián"], titulo: "Su web" },
@@ -58,7 +58,11 @@ mkdirSync(join(WEB, "fuentes/recortes"), { recursive: true });
 
 console.log("Compilando la interfaz de la app…");
 execSync(`npx vite build --outDir "${dist}" --emptyOutDir`, { cwd: APP, stdio: "ignore" });
-copyFileSync(join(WEB, "scripts/doble-de-tauri.js"), join(dist, "doble.js"));
+// Con los términos de ahora aceptados: con los de antes, todas las capturas
+// salen con la pantalla de «Los términos han cambiado».
+const terminos = /VERSION_TERMINOS = "([^"]+)"/.exec(readFileSync(join(APP, "src/lib/terminos.ts"), "utf8"))[1];
+const doble = readFileSync(join(WEB, "scripts/doble-de-tauri.js"), "utf8");
+writeFileSync(join(dist, "doble.js"), doble.replace(/(terms_status: \{ version: )"[^"]+"/, `$1"${terminos}"`));
 const indice = join(dist, "index.html");
 writeFileSync(indice, readFileSync(indice, "utf8").replace("<head>", '<head><script src="/doble.js"></script>'));
 

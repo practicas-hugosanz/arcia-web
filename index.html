@@ -104,7 +104,7 @@
               </thead>
               <tbody>
                 <tr>
-                  <th scope="row">Negocios por oficio y municipio</th>
+                  <th scope="row">Negocios por sector y municipio</th>
                   <td data-m="parte"><i data-i="minus"></i><small>ficha a ficha</small></td><td data-m="si"><i data-i="check"></i><span class="lector">Sí</span></td><td class="frente-arcia" data-m="si"><i data-i="check"></i><span class="lector">Sí</span></td>
                 </tr>
                 <tr>
@@ -132,7 +132,7 @@
                   <td data-m="no"><i data-i="x"></i><span class="lector">No</span></td><td data-m="parte"><i data-i="minus"></i><small>algunos</small></td><td class="frente-arcia" data-m="si"><i data-i="check"></i><span class="lector">Sí</span></td>
                 </tr>
                 <tr>
-                  <th scope="row">Qué gremio y qué pueblo acaban en cita</th>
+                  <th scope="row">Qué sector y qué pueblo acaban en cita</th>
                   <td data-m="no"><i data-i="x"></i><span class="lector">No</span></td><td data-m="no"><i data-i="x"></i><span class="lector">No</span></td><td class="frente-arcia" data-m="si"><i data-i="check"></i><span class="lector">Sí</span></td>
                 </tr>
                 <tr>
@@ -156,26 +156,25 @@
             <div class="prospeccion-cabecera">
               <h2 id="prospeccion-titulo" class="titulo-seccion">Así es una búsqueda, de principio a fin</h2>
               <p class="entradilla">
-                Una simulación de la pantalla de Prospección, con datos inventados:
-                de un oficio y una ciudad a una lista de negocios que llamar.
+                Una simulación de la pantalla de Búsqueda, con datos inventados: de un sector y una ciudad a una lista de negocios a los que llamar.
               </p>
             </div>
             <ol class="sim-pasos">
               <li class="sim-paso">
                 <h3>Escribes qué y dónde</h3>
-                <p>Un oficio y uno de los 8.132 municipios de España.</p>
+                <p>Un sector y cualquiera de los 8.132 municipios de España.</p>
               </li>
               <li class="sim-paso">
                 <h3>Lee Google Maps</h3>
-                <p>Trae las fichas de ese oficio en esa ciudad.</p>
+                <p>Trae las fichas de ese sector en esa ciudad.</p>
               </li>
               <li class="sim-paso">
                 <h3>Aparta lo que no sirve</h3>
-                <p>Las que ya declaran web, las fichas vacías y las de otro pueblo.</p>
+                <p>Descarta las que ya tienen web, las fichas vacías y las de otros municipios.</p>
               </li>
               <li class="sim-paso">
                 <h3>Comprueba uno a uno</h3>
-                <p>Busca la web de cada negocio antes de dártelo por bueno.</p>
+                <p>Busca la web de cada negocio en internet antes de dártelo por bueno.</p>
               </li>
               <li class="sim-paso">
                 <h3>Te deja a quién llamar</h3>
@@ -187,7 +186,7 @@
             <div class="sim" aria-hidden="true">
               <div class="sim-interior">
                 <div>
-                  <p class="sim-titulo">Prospección</p>
+                  <p class="sim-titulo">Búsqueda</p>
                   <p class="sim-sub">Encuentra negocios sin web y prepara el guion para llamarles.</p>
                 </div>
 
@@ -196,7 +195,7 @@
                   <div class="sim-busqueda-fila">
                     <div class="sim-campo">
                       <span class="sim-etiqueta">Qué negocio</span>
-                      <span class="sim-input" data-sim-campo="que"><span class="sim-texto" data-vacio="Elige un nicho o escribe el tuyo">Peluquería</span></span>
+                      <span class="sim-input" data-sim-campo="que"><span class="sim-texto" data-vacio="Elige un sector o escribe el tuyo">Peluquería</span></span>
                     </div>
                     <div class="sim-campo">
                       <span class="sim-etiqueta">Dónde</span>
@@ -213,7 +212,7 @@
                   <div class="sim-card sim-avance oculto" data-sim-avance>
                     <div class="sim-avance-cabecera">
                       <div>
-                        <p class="sim-eyebrow" data-sim-eyebrow>Escaneo</p>
+                        <p class="sim-eyebrow" data-sim-eyebrow>Búsqueda</p>
                         <p class="sim-fase" data-sim-fase>Completado</p>
                       </div>
                       <p class="sim-porcentaje"><span data-sim-porcentaje>100</span>%</p>
@@ -228,7 +227,7 @@
                       <li class="sim-fila" data-estado="tieneweb"><span class="sim-fila-nombre">Salón Alma Estilistas</span><span class="sim-fila-nota">4,6 (97)</span><span class="sim-chip">Tiene web</span></li>
                       <li class="sim-fila" data-estado="sinweb"><span class="sim-fila-nombre">Barbería Tijera Norte</span><span class="sim-fila-nota">4,9 (312)</span><span class="sim-chip">Sin web</span></li>
                       <li class="sim-fila" data-estado="sinweb"><span class="sim-fila-nombre">Peluquería Rizos y Ondas</span><span class="sim-fila-nota">4,4 (58)</span><span class="sim-chip">Sin web</span></li>
-                      <li class="sim-fila" data-estado="pendiente"><span class="sim-fila-nombre">Estudio Capilar Olivia</span><span class="sim-fila-nota">4,7 (143)</span><span class="sim-chip">Pendiente</span></li>
+                      <li class="sim-fila" data-estado="pendiente"><span class="sim-fila-nombre">Estudio Capilar Olivia</span><span class="sim-fila-nota">4,7 (143)</span><span class="sim-chip">Sin verificar</span></li>
                       <li class="sim-fila" data-estado="tieneweb"><span class="sim-fila-nombre">Cortes Urbanos</span><span class="sim-fila-nota">4,5 (201)</span><span class="sim-chip">Tiene web</span></li>
                     </ul>
                   </div>
@@ -237,24 +236,24 @@
                     <div class="sim-resultado-cabecera">
                       <span class="sim-resultado-icono"><i data-i="trend-up"></i></span>
                       <div class="sim-resultado-titulos">
-                        <p class="sim-card-titulo">Resultado del escaneo</p>
+                        <p class="sim-card-titulo">Resultado de la búsqueda</p>
                         <p class="sim-sub">16 leads listos para llamar</p>
                       </div>
-                      <span class="sim-accion"><i data-i="sparkle"></i>Ver los 18 en la tabla</span>
+                      <span class="sim-accion"><i data-i="sparkle"></i>Ver los 18 en Leads</span>
                       <span class="sim-accion sim-accion-primaria"><i data-i="phone-call"></i>Llamar a los 16</span>
                     </div>
                     <dl class="sim-cifras">
                       <div class="sim-cifra"><dt>Fichas encontradas</dt><dd data-cifra="60">60</dd></div>
                       <div class="sim-cifra"><dt>Sin web en la ficha</dt><dd data-cifra="24">24</dd></div>
                       <div class="sim-cifra marca"><dt>Verificados sin web</dt><dd data-cifra="16">16</dd></div>
-                      <div class="sim-cifra"><dt>Descartados (otro municipio)</dt><dd data-cifra="2">2</dd></div>
-                      <div class="sim-cifra"><dt>Descartados (ficha vacía)</dt><dd data-cifra="1">1</dd></div>
-                      <div class="sim-cifra"><dt>Descartados (tienen web)</dt><dd data-cifra="6">6</dd></div>
-                      <div class="sim-cifra"><dt>Sin verificar (pendientes)</dt><dd data-cifra="2">2</dd></div>
+                      <div class="sim-cifra"><dt>De otro municipio</dt><dd data-cifra="2">2</dd></div>
+                      <div class="sim-cifra"><dt>Ficha vacía</dt><dd data-cifra="1">1</dd></div>
+                      <div class="sim-cifra"><dt>Tienen web</dt><dd data-cifra="6">6</dd></div>
+                      <div class="sim-cifra"><dt>Sin verificar</dt><dd data-cifra="2">2</dd></div>
                       <div class="sim-cifra"><dt>Nuevos en la base</dt><dd data-cifra="16">16</dd></div>
                     </dl>
-                    <p class="sim-nota">Solo el 41% de las fichas de este nicho no declara web · sube el límite para llegar a más candidatos.</p>
-                    <p class="sim-nota sim-nota-aviso">2 negocios quedaron sin verificar. No se dan por válidos sin pruebas: revísalos con el filtro «Pendiente».</p>
+                    <p class="sim-nota">Solo el 41&nbsp;% de los negocios de este sector aparece sin web en Google Maps · sube el límite para llegar a más candidatos.</p>
+                    <p class="sim-nota sim-nota-aviso">2 negocios quedaron sin verificar. Puedes volver a revisarlos en Leads → «sin verificar».</p>
                   </div>
                 </div>
               </div>
@@ -287,9 +286,7 @@
               <li><i data-i="check-circle"></i><span>Tus negocios y tus llamadas se quedan <a href="/tus-datos">en tu ordenador</a>.</span></li>
             </ul>
             <p class="precio-quien">
-              Hecho para <a href="/para-disenadores-web">diseñadores web freelance</a>,
-              <a href="/para-agencias">agencias pequeñas</a> y quien vende cartas
-              con QR, reservas o citas online.
+              Pensado para <a href="/para-disenadores-web">diseñadores web freelance</a>, <a href="/para-agencias">agencias pequeñas</a> y quien vende cartas con QR, reservas o citas online.
             </p>
           </div>
           <div class="tarjeta-precio aparece">
@@ -309,7 +306,7 @@
               <li><i data-i="check-circle"></i>Hoy: qué toca cada mañana</li>
               <li><i data-i="check-circle"></i>Modo llamada, agenda y avisos</li>
               <li><i data-i="check-circle"></i>Correos y secuencias desde tu cuenta, con agente</li>
-              <li><i data-i="check-circle"></i>Resultados: qué asunto, gremio y ciudad te dan citas</li>
+              <li><i data-i="check-circle"></i>Resultados: qué asunto, sector y ciudad te dan citas</li>
               <li><i data-i="check-circle"></i>IA opcional con tu propia cuenta</li>
               <li><i data-i="check-circle"></i>Bases de equipo para trabajar con otros</li>
               <li><i data-i="check-circle"></i>Actualizaciones automáticas</li>
@@ -336,7 +333,7 @@
             </details>
             <details class="faq">
               <summary>¿Cómo sabe que un negocio no tiene web?<i data-i="caret-down"></i></summary>
-              <div class="faq-respuesta"><p>Descarta las fichas que ya indican una web y, en el resto, busca si existe una a nombre del negocio. Solo marca como «sin web» los casos comprobados; los dudosos quedan pendientes de revisión. <a href="/verificacion">Más sobre la verificación</a>.</p></div>
+              <div class="faq-respuesta"><p>Descarta las fichas que ya indican una web y, en el resto, busca en internet si existe una a nombre del negocio. Solo marca como «sin web» los casos comprobados; los dudosos quedan pendientes de revisión. <a href="/verificacion">Más sobre la verificación</a>.</p></div>
             </details>
             <details class="faq">
               <summary>¿Cuántos negocios sin web salen de una búsqueda?<i data-i="caret-down"></i></summary>
@@ -369,11 +366,11 @@
             </details>
             <details class="faq">
               <summary>¿Qué pasa si cambio de ordenador?<i data-i="caret-down"></i></summary>
-              <div class="faq-respuesta"><p>Instala Arcia en el nuevo equipo y, en la pantalla de activación, abre «Ya pago en otro ordenador». Introduce el correo con el que pagaste y el código que recibirás: la suscripción pasa al nuevo equipo.</p></div>
+              <div class="faq-respuesta"><p>Instala Arcia en el nuevo equipo y, en la pantalla de activación, pulsa «Ya pago en otro ordenador». Introduce el correo con el que pagaste y el código que recibirás: la suscripción pasa al nuevo equipo.</p></div>
             </details>
             <details class="faq">
               <summary>¿Cómo cancelo la suscripción?<i data-i="caret-down"></i></summary>
-              <div class="faq-respuesta"><p>En la app, desde Ajustes, «Tu licencia», o desde el correo de Stripe que recibes al suscribirte. Si cancelas durante los 7 días de prueba, no se te cobra nada; después, Arcia funciona hasta el final del mes pagado.</p></div>
+              <div class="faq-respuesta"><p>Desde la app (Ajustes → Cuenta → Tu licencia) o desde el correo de Stripe que recibes al suscribirte. Si cancelas durante los 7 días de prueba, no se te cobra nada; después, podrás seguir usando Arcia hasta que acabe el mes pagado.</p></div>
             </details>
             <details class="faq">
               <summary>¿Puedo llamar a cualquier negocio que encuentre?<i data-i="caret-down"></i></summary>
