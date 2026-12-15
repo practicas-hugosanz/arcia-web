@@ -98,7 +98,15 @@ mm.add("(prefers-reduced-motion: no-preference)", () => {
         .timeline({ defaults: { ease: "power4.out" } })
         .from(".hero-titulo .linea > span", { yPercent: 110, duration: 0.9, stagger: 0.09 })
         .from(".hero-sub", { y: 16, opacity: 0, duration: 0.7 }, "-=0.55")
-        .from(".hero-acciones > *", { y: 12, opacity: 0, duration: 0.6, stagger: 0.07 }, "-=0.5"),
+        // `fromTo` y no `from`: los botones tienen transición de `transform`, y
+        // GSAP leía los 12 px de salida como si fueran los de llegada. Se
+        // quedaban 12 px caídos, pegados a la nota, y sin moverse al pasar.
+        .fromTo(
+          ".hero-acciones > *",
+          { y: 12, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.6, stagger: 0.07, clearProps: "transform,translate,rotate,scale,opacity" },
+          "-=0.5",
+        ),
     );
 
     // La escena se aleja y se apaga mientras la portada sale por arriba.

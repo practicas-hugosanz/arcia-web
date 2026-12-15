@@ -953,7 +953,7 @@ button {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 36px;
+  margin-top: 48px;
 }
 /* En el móvil la escena deja de estar debajo del texto y pasa a ser la fila de
    arriba: la portada es una rejilla de dos filas, el pueblo y lo que se lee.
@@ -1327,7 +1327,7 @@ button {
    era el móvil, donde los dos botones medían distinto (267 y 220 px) y la nota
    quedaba sola a la izquierda. */
 .hero-nota {
-  margin-top: 16px;
+  margin-top: 4px;
   color: var(--fg-muted);
   font-size: 0.875rem;
 }
@@ -1371,7 +1371,7 @@ button {
     margin-top: 20px;
   }
   .hero-acciones {
-    margin-top: 26px;
+    margin-top: 38px;
   }
 }
 
