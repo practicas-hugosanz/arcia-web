@@ -7,7 +7,7 @@
    la misma claridad en cada escalón para que los contrastes sigan valiendo.
 
    Formas, una sola regla:
-     · lo que se pulsa es píldora (botones, teclas, enlaces de la cabecera)
+     · lo que se pulsa es píldora (botones, teclas, el menú de la cabecera)
      · las placas grandes van a 28 px, como los paneles de la app
      · lo que va dentro de una placa, a 16 px
    ========================================================================== */
@@ -328,6 +328,10 @@ button {
 .nav:focus-within {
   transform: none;
 }
+/* Safari no da el foco a un botón al pulsarlo: con el menú abierto, quieta. */
+.nav:has([data-abierto]) {
+  transform: none;
+}
 .nav-fila {
   display: flex;
   align-items: center;
@@ -345,71 +349,74 @@ button {
   align-items: center;
   min-height: 44px;
 }
-.nav-enlaces {
-  display: flex;
-  gap: 4px;
-  margin-inline: auto;
-}
-.nav-enlaces a {
-  padding: 8px 14px;
-  border-radius: 999px;
-  color: var(--fg-muted);
-  font-size: 0.9375rem;
-  font-weight: 500;
-  text-decoration: none;
-  transition:
-    color 0.2s ease,
-    background-color 0.2s ease;
-}
-.nav-enlaces a:hover {
-  color: var(--fg);
-  background: color-mix(in oklab, var(--surface-2) 60%, transparent);
-}
-
-/* «Cómo funciona» abre las cinco páginas de funciones, las mismas de «Más
-   sobre Arcia». Con ratón se abre al pasar; con el dedo o el teclado, al
-   pulsar (`data-abierto`, que pone main.ts). */
-.nav-grupo {
+/* El menú: un solo botón en cualquier ancho, con las cinco páginas de
+   funciones, el precio y las preguntas. Se abre al pulsar (`data-abierto`, que
+   pone main.ts). «Descargar» no va aquí: lo quitó él (15/12/2026). */
+.nav-menu {
   position: relative;
+  margin-left: auto;
 }
 .nav-abrir {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 12px 8px 14px;
-  border: 0;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid var(--line-soft);
   border-radius: 999px;
-  background: none;
-  color: var(--fg-muted);
-  font: inherit;
-  font-size: 0.9375rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition:
-    color 0.2s ease,
-    background-color 0.2s ease;
-}
-.nav-abrir .i {
-  width: 14px;
-  height: 14px;
-  transition: transform 0.25s var(--curva);
-}
-.nav-grupo[data-abierto] .nav-abrir,
-.nav-abrir:hover {
+  background: var(--surface);
   color: var(--fg);
-  background: color-mix(in oklab, var(--surface-2) 60%, transparent);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
 }
-.nav-grupo[data-abierto] .nav-abrir .i {
-  transform: rotate(180deg);
+.nav-abrir:hover,
+.nav-menu[data-abierto] .nav-abrir {
+  background: var(--surface-2);
 }
-/* El panel empieza pegado al botón (el padding hace de puente) para que el
-   ratón no lo cierre al bajar hasta él. */
+/* Tres rayas que se cruzan en aspa al abrir. */
+.nav-rayas,
+.nav-rayas::before,
+.nav-rayas::after {
+  display: block;
+  width: 18px;
+  height: 1.75px;
+  border-radius: 2px;
+  background: currentColor;
+  transition:
+    transform 0.25s var(--curva),
+    background-color 0.15s ease;
+}
+.nav-rayas {
+  position: relative;
+}
+.nav-rayas::before,
+.nav-rayas::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.nav-rayas::before {
+  transform: translateY(-6px);
+}
+.nav-rayas::after {
+  transform: translateY(6px);
+}
+.nav-menu[data-abierto] .nav-rayas {
+  background: transparent;
+}
+.nav-menu[data-abierto] .nav-rayas::before {
+  background: var(--fg);
+  transform: rotate(45deg);
+}
+.nav-menu[data-abierto] .nav-rayas::after {
+  background: var(--fg);
+  transform: rotate(-45deg);
+}
 .nav-panel {
   position: absolute;
-  top: 100%;
-  left: 50%;
-  padding-top: 10px;
-  translate: -50% 0;
+  top: calc(100% + 10px);
+  right: 0;
   visibility: hidden;
   opacity: 0;
   transform: translateY(-4px);
@@ -418,7 +425,7 @@ button {
     transform 0.18s var(--curva),
     visibility 0s linear 0.18s;
 }
-.nav-grupo[data-abierto] .nav-panel {
+.nav-menu[data-abierto] .nav-panel {
   visibility: visible;
   opacity: 1;
   transform: none;
@@ -426,39 +433,37 @@ button {
     opacity 0.18s ease,
     transform 0.18s var(--curva);
 }
-@media (hover: hover) {
-  .nav-grupo:hover .nav-panel {
-    visibility: visible;
-    opacity: 1;
-    transform: none;
-    transition:
-      opacity 0.18s ease,
-      transform 0.18s var(--curva);
-  }
-  .nav-grupo:hover .nav-abrir .i {
-    transform: rotate(180deg);
-  }
-}
 .nav-panel ul {
   display: grid;
   gap: 2px;
-  width: 340px;
+  width: min(340px, calc(100vw - 2 * var(--gutter)));
+  max-height: calc(100dvh - 88px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 8px;
   border: 1px solid var(--line-soft);
   border-radius: 20px;
   background: var(--surface);
   box-shadow: var(--sombra);
 }
-.nav-enlaces .nav-panel a {
+.nav-corte {
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line-soft);
+}
+.nav-panel a {
   display: flex;
   align-items: center;
   gap: 14px;
+  min-height: 44px;
   padding: 10px 12px;
   border-radius: 14px;
   color: var(--fg);
+  text-decoration: none;
+  transition: background-color 0.2s ease;
 }
-.nav-enlaces .nav-panel a:hover,
-.nav-enlaces .nav-panel a:focus-visible {
+.nav-panel a:hover,
+.nav-panel a:focus-visible {
   background: var(--surface-2);
 }
 .nav-panel a > .i {
@@ -481,14 +486,6 @@ button {
 }
 .nav-panel a[aria-current="page"] {
   background: color-mix(in oklab, var(--surface-2) 60%, transparent);
-}
-@media (max-width: 767px) {
-  .nav-enlaces {
-    display: none;
-  }
-  .nav-fila > .boton {
-    margin-left: auto;
-  }
 }
 /* A 320 px, el logo y «Volver a la portada» de las páginas legales van justos. */
 @media (max-width: 359px) {

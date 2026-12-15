@@ -39,9 +39,8 @@ if (nav) {
   });
 }
 
-/* --- El desplegable de «Cómo funciona» ------------------------------------ */
-// Con ratón lo abre el CSS al pasar; esto es para el dedo y el teclado. Se
-// cierra al pulsar fuera, con Escape y cuando el foco sale del grupo.
+/* --- El menú de la cabecera ----------------------------------------------- */
+// Se cierra al pulsar fuera, al elegir, con Escape y cuando el foco sale.
 for (const grupo of document.querySelectorAll<HTMLElement>("[data-desplegable]")) {
   const boton = grupo.querySelector<HTMLButtonElement>(".nav-abrir");
   if (!boton) continue;
@@ -66,6 +65,12 @@ for (const grupo of document.querySelectorAll<HTMLElement>("[data-desplegable]")
   const aqui = location.pathname.replace(/\.html$/, "").replace(/\/$/, "");
   for (const a of grupo.querySelectorAll<HTMLAnchorElement>(".nav-panel a")) {
     if (a.getAttribute("href") === aqui) a.setAttribute("aria-current", "page");
+    // «Precio» y «Preguntas» llevan a la misma portada: sin soltar el foco, la
+    // cabecera se quedaba encima de la sección a la que se acaba de ir.
+    a.addEventListener("click", () => {
+      poner(false);
+      a.blur();
+    });
   }
 }
 
@@ -251,10 +256,8 @@ if (suTienda) {
   const logo = $(`[data-tiendas]`) as HTMLTemplateElement | null;
   const icono = logo?.content.querySelector(`[data-tienda="${suTienda.id}"]`)?.innerHTML ?? "";
   for (const boton of $$<HTMLAnchorElement>("[data-descarga]")) {
-    // El de la cabecera solo dice «Descargar»: ahí no cabe el nombre entero.
-    const corto = (boton.querySelector("span")?.textContent ?? "").trim() === "Descargar";
     boton.removeAttribute("href");
     boton.classList.add("boton-proximamente");
-    boton.innerHTML = `${icono}<span>${corto ? "Próximamente" : `Próximamente en ${suTienda.nombre}`}</span>`;
+    boton.innerHTML = `${icono}<span>Próximamente en ${suTienda.nombre}</span>`;
   }
 }
