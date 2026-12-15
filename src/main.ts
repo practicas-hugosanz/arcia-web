@@ -200,6 +200,20 @@ mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => 
 const simulacion = $("[data-sim]");
 if (simulacion && !reducido) montarSimulacion(simulacion);
 
+/* --- Llegar a «Precio» o a «Preguntas» desde otra página ------------------- */
+// Con la web ya en la caché, ScrollTrigger mide mientras el navegador baja a la
+// sección, y la página se quedaba arriba del todo. Solo si se ha quedado ahí:
+// al recargar a media página manda la posición que tenía.
+const destino = location.hash.length > 1 ? document.getElementById(location.hash.slice(1)) : null;
+if (destino) {
+  window.addEventListener("load", () => {
+    ScrollTrigger.refresh();
+    requestAnimationFrame(() => {
+      if (window.scrollY < 2) destino.scrollIntoView({ behavior: "instant" });
+    });
+  });
+}
+
 /* --- La barra de descarga en móvil -----------------------------------------
  * Aparece cuando el primer botón de descarga de la página (`data-cta`) ya ha
  * salido de la pantalla y se va al llegar al cierre, que trae el suyo: nunca
