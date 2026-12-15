@@ -2527,8 +2527,14 @@ button {
 }
 /* Los proveedores pasan despacio de derecha a izquierda, con su logo. Son dos
    listas iguales seguidas: al moverse el ancho de una, la otra está justo donde
-   empezó la primera y no se nota la vuelta. Se para al pasar por encima. */
+   empezó la primera y no se nota la vuelta. Se para al pasar por encima y se
+   desliza con el ratón o el dedo (`main.ts`); `pan-y` deja bajar la página
+   aunque el dedo empiece encima. */
 .proveedores {
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
   margin-top: 40px;
   overflow: hidden;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
@@ -2538,6 +2544,9 @@ button {
   display: flex;
   width: max-content;
   animation: cinta 60s linear infinite;
+}
+.proveedores.agarrado {
+  cursor: grabbing;
 }
 .proveedores:hover .proveedores-cinta {
   animation-play-state: paused;
@@ -2598,6 +2607,9 @@ button {
 /* Sin movimiento, todos a la vista y una sola vez. */
 @media (prefers-reduced-motion: reduce) {
   .proveedores {
+    cursor: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
     padding-inline: var(--gutter);
     -webkit-mask-image: none;
     mask-image: none;

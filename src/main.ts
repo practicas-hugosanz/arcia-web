@@ -201,6 +201,89 @@ mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => 
 const simulacion = $("[data-sim]");
 if (simulacion && !reducido) montarSimulacion(simulacion);
 
+/* --- El carrusel de las IAs, también a mano --------------------------------
+ * Lo mueve el CSS; aquí se coge esa misma animación y se adelanta o se atrasa
+ * con el ratón o con el dedo. Al soltar sigue un poco con el impulso y vuelve a
+ * su paso. Con movimiento reducido no hay animación y la lista está entera. */
+const carrusel = $(".proveedores");
+const cinta = $(".proveedores-cinta");
+const giro = cinta?.getAnimations()[0];
+if (carrusel && cinta && giro) {
+  let agarrado = false;
+  let encima = false;
+  let anterior = 0;
+  let instante = 0;
+  let velocidad = 0; // px por ms, positiva hacia la derecha
+  let inercia = 0;
+
+  // La animación recorre media cinta en una vuelta, y las dos mitades son
+  // iguales: pasarse de un extremo es aparecer en el otro sin que se note.
+  const mover = (px: number) => {
+    const vuelta = Number(giro.effect?.getComputedTiming().duration);
+    const t = Number(giro.currentTime) - (px / (cinta.offsetWidth / 2)) * vuelta;
+    giro.currentTime = ((t % vuelta) + vuelta) % vuelta;
+  };
+  const seguir = () => {
+    if (!agarrado && !encima) giro.play();
+  };
+
+  carrusel.addEventListener("pointerenter", (e) => {
+    if (e.pointerType !== "mouse") return;
+    encima = true;
+    giro.pause();
+  });
+  carrusel.addEventListener("pointerleave", (e) => {
+    if (e.pointerType !== "mouse") return;
+    encima = false;
+    if (!inercia) seguir();
+  });
+  carrusel.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0 || !e.isPrimary) return;
+    cancelAnimationFrame(inercia);
+    inercia = 0;
+    agarrado = true;
+    anterior = e.clientX;
+    instante = e.timeStamp;
+    velocidad = 0;
+    giro.pause();
+    carrusel.setPointerCapture(e.pointerId);
+    carrusel.classList.add("agarrado");
+  });
+  carrusel.addEventListener("pointermove", (e) => {
+    if (!agarrado || !e.isPrimary) return;
+    const px = e.clientX - anterior;
+    const ms = Math.max(1, e.timeStamp - instante);
+    mover(px);
+    velocidad = 0.7 * (px / ms) + 0.3 * velocidad;
+    anterior = e.clientX;
+    instante = e.timeStamp;
+  });
+  const soltar = (e: PointerEvent) => {
+    if (!agarrado || !e.isPrimary) return;
+    agarrado = false;
+    carrusel.classList.remove("agarrado");
+    // Si se ha parado antes de soltar, no lleva impulso.
+    if (e.timeStamp - instante > 80) velocidad = 0;
+    let ultimo = performance.now();
+    const paso = (ahora: number) => {
+      const ms = Math.min(40, Math.max(0, ahora - ultimo));
+      ultimo = ahora;
+      mover(velocidad * ms);
+      velocidad *= Math.exp(-ms / 320);
+      if (Math.abs(velocidad) > 0.03) {
+        inercia = requestAnimationFrame(paso);
+      } else {
+        inercia = 0;
+        seguir();
+      }
+    };
+    inercia = requestAnimationFrame(paso);
+  };
+  carrusel.addEventListener("pointerup", soltar);
+  // El navegador se queda el gesto cuando el dedo baja la página.
+  carrusel.addEventListener("pointercancel", soltar);
+}
+
 /* --- Llegar a «Precio» o a «Preguntas» desde otra página ------------------- */
 // Con la web ya en la caché, ScrollTrigger mide mientras el navegador baja a la
 // sección, y la página se quedaba arriba del todo. Solo si se ha quedado ahí:
