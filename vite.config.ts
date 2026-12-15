@@ -76,14 +76,26 @@ const texto = (html: string) =>
  * Una captura de la app como `<picture>`: AVIF y WebP, claro y oscuro según el
  * sistema, y `width`/`height` de verdad para que no salte nada al cargar.
  */
-function imagen(carpeta: string, nombre: string, medida: Medida, resto: string): string {
+function imagen(carpeta: string, nombre: string, medida: Medida, resto: string, movil?: Medida): string {
+  // `data-movil="leads 767 92vw"`: hasta ese ancho de página, en vez de la
+  // pantalla entera va el trozo `leads-movil`, que es el que se lee en un móvil.
+  const [, trozo, hasta, anchoMovil] = /data-movil="([\w-]+) (\d+) ([^"]+)"/.exec(resto) ?? [];
   const tamanos = /data-tamanos="([^"]+)"/.exec(resto)?.[1] ?? "100vw";
-  const atributos = resto.replace(/\s*data-tamanos="[^"]+"/, "");
-  const srcset = (tema: string, formato: string) =>
-    medida.anchos.map((a) => `/img/${carpeta}/${nombre}-${tema}-${a}.${formato} ${a}w`).join(", ");
+  const atributos = resto.replace(/\s*data-(tamanos|movil)="[^"]+"/g, "");
+  const srcset = (tema: string, formato: string, n = nombre, m = medida) =>
+    m.anchos.map((a) => `/img/${carpeta}/${n}-${tema}-${a}.${formato} ${a}w`).join(", ");
+  const delMovil = movil
+    ? [["oscuro", " and (prefers-color-scheme: dark)"], ["claro", ""]].flatMap(([tema, y]) =>
+        ["avif", "webp"].map(
+          (f) =>
+            `<source type="image/${f}" media="(max-width: ${hasta}px)${y}" srcset="${srcset(tema, f, `${trozo}-movil`, movil)}" sizes="${anchoMovil}" width="${movil.width}" height="${movil.height}">`,
+        ),
+      )
+    : [];
   const medio = medida.anchos[Math.min(1, medida.anchos.length - 1)];
   return [
     "<picture>",
+    ...delMovil,
     `<source type="image/avif" media="(prefers-color-scheme: dark)" srcset="${srcset("oscuro", "avif")}" sizes="${tamanos}">`,
     `<source type="image/webp" media="(prefers-color-scheme: dark)" srcset="${srcset("oscuro", "webp")}" sizes="${tamanos}">`,
     `<source type="image/avif" srcset="${srcset("claro", "avif")}" sizes="${tamanos}">`,
@@ -102,6 +114,17 @@ const PROPIOS: Record<string, string> = {
     '<svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' +
     '<path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>',
 };
+
+/** El trozo de pantalla que pide `data-movil`, si lo pide. */
+function trozoMovil(m: Medidas, resto: string): Medida | undefined {
+  const nombre = /data-movil="([\w-]+) /.exec(resto)?.[1];
+  if (nombre && !m.app[`${nombre}-movil`]) throw new Error(`Falta la captura «${nombre}-movil»: ejecuta scripts/capturas.mjs`);
+  return nombre ? m.app[`${nombre}-movil`] : undefined;
+}
+
+/** El logo de un proveedor de IA, en línea: los mismos que enseña la app. */
+const logoIa = (nombre: string) =>
+  readFileSync(resolve(RAIZ, `partes/ia/${nombre}.svg`), "utf8").trim().replace("<svg ", '<svg class="i" aria-hidden="true" focusable="false" ');
 
 /** El SVG de Phosphor, en línea: sin peticiones y sin depender de JavaScript. */
 function icono(nombre: string): string {
@@ -179,7 +202,7 @@ function datosEstructurados(html: string, pagina: string): string {
     downloadUrl: sitio.descarga,
     installUrl: `${sitio.url}/`,
     softwareRequirements: "Windows 10 o superior, 64 bits",
-    screenshot: ["scan", "leads", "call", "agenda"].map((p) => `${sitio.url}/img/app/${p}-claro-1400.webp`),
+    screenshot: ["scan", "leads", "call", "agenda"].map((p) => `${sitio.url}/img/app/${p}-claro-1900.webp`),
     // Lo que hace, con las palabras con las que se busca. Cada línea sale de
     // una página del sitio: nada aquí que no esté contado y sea verdad.
     featureList: [
@@ -376,10 +399,11 @@ function arcia(): Plugin {
           .replace(/%IVA%/g, sitio.iva)
           .replace(/%ANIO%/g, String(new Date().getFullYear()))
           .replace(/<i data-i="([\w-]+)"><\/i>/g, (_, nombre) => icono(nombre))
+          .replace(/<i data-ia="([\w-]+)"><\/i>/g, (_, nombre) => logoIa(nombre))
           .replace(/<img data-captura="([\w-]+)"([^>]*)>/g, (_, nombre, resto) => {
             const medida = m.app[nombre];
             if (!medida) throw new Error(`Falta la captura «${nombre}»: ejecuta scripts/imagenes.mjs`);
-            return imagen("app", nombre, medida, resto);
+            return imagen("app", nombre, medida, resto, trozoMovil(m, resto));
           })
           .replace(/<img data-recorte="([\w-]+)"([^>]*)>/g, (_, nombre, resto) => {
             const medida = m.recortes[nombre];
@@ -389,7 +413,7 @@ function arcia(): Plugin {
             // de Correos salía con la letra a 18 px, más grande que el texto
             // de la página, y la ficha de Verificación igual.
             const tope = Math.round((medida.width / 2.4) * 1.15);
-            return imagen("app", nombre, medida, `${resto} style="max-width:${tope}px"`);
+            return imagen("app", nombre, medida, `${resto} style="max-width:${tope}px"`, trozoMovil(m, resto));
           });
         if (salida.includes("<!--datos-estructurados-->")) {
           salida = salida.replace("<!--datos-estructurados-->", datosEstructurados(salida, pagina));

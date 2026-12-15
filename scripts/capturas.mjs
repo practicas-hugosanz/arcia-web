@@ -1,23 +1,27 @@
-// Fotografía la app para la web: 3840 px de ancho, con datos inventados y sin
-// nada cortado a medias.
+// Fotografía la app para la web, con datos inventados y sin nada cortado a
+// medias.
 //
 //   node scripts/capturas.mjs
 //
 // 1. Compila la interfaz de la app en una carpeta temporal y le mete delante
 //    `doble-de-tauri.js`, que contesta a la interfaz con datos inventados.
-// 2. Abre cada pantalla en Chrome sin cabeza a 1600 px de ancho CSS —la app a
-//    pantalla completa, con el panel de Prospección fijo al lado— con una
-//    densidad de 2,4: la imagen sale de 3840 px, 4K.
-// 3. Busca el alto de ventana más cercano a 1000 en el que el borde de abajo del
+// 2. Abre cada pantalla en Chrome sin cabeza con la ventana a 1100 px, casi la
+//    más pequeña que deja la app, y a 2,4 de densidad. Hasta el 15/12/2026 iba a
+//    1600, pero en la web se enseña a unos 900 y la letra quedaba a 7 px: él
+//    dijo que no se leía nada. A 1100 se queda en 11.
+// 3. Busca el alto de ventana más cercano a 690 en el que el borde de abajo del
 //    panel no parte ninguna tarjeta, fila ni línea de texto.
 // 4. Recorta las tarjetas que usa la web por su caja real en la página, no por
 //    coordenadas medidas a ojo, y guarda su radio para redondear las esquinas.
 //
-// Deja `fuentes/capturas/<vista>-<tema>.png`, `fuentes/recortes/<nombre>-<tema>.png`
+// 5. Para el móvil, un trozo de cada pantalla (`MOVIL`), cortado entre dos
+//    columnas o por el borde de una tarjeta, nunca por medio de una palabra.
+//
+// Deja `fuentes/capturas/<vista>[-movil]-<tema>.png`, `fuentes/recortes/<nombre>-<tema>.png`
 // y `fuentes/recortes/radios.json`. Después: `node scripts/imagenes.mjs`.
 //
 // `SOLO=leads` rehace solo esa pantalla; `RECORTE=suweb`, solo ese recorte
-// (`RECORTE=-` ninguno).
+// (`RECORTE=-` ninguno). `MOVIL=no` se salta las del móvil.
 
 import { execSync, spawn } from "node:child_process";
 import { createReadStream, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
@@ -29,20 +33,47 @@ import { fileURLToPath } from "node:url";
 const WEB = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const APP = resolve(WEB, "..");
 const CHROME = process.env.CHROME ?? "C:/Program Files/Google/Chrome/Application/chrome.exe";
-const ANCHO = 1600;
-const ALTO = 1000;
-const DENSIDAD = 3840 / ANCHO;
+const ANCHO = 1100;
+const ALTO = 690;
+const DENSIDAD = 2.4;
+// Los recortes sí salen de la app a lo ancho: son tarjetas sueltas.
+const ANCHO_RECORTES = 1600;
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 
-const VISTAS = ["hoy", "scan", "call", "leads", "agenda", "email"];
+const VISTAS = ["scan", "call", "leads", "agenda", "email"];
 const TEMAS = ["claro", "oscuro"];
+// Lo que se pulsa antes de fotografiar una pantalla entera: una búsqueda a
+// medio escribir se entiende mejor que el formulario vacío y el botón apagado.
+const PULSAR = { scan: ["Peluquería"] };
+const ESCRIBIR = { scan: ["Escribe la ciudad", "Madrid"] };
+// Las del móvil: `ancho` es el de la ventana —el que deja la app ampliada con
+// Ctrl y +— y `caja`, el trozo, en píxeles CSS. `col(t)` es la x donde empieza
+// la columna t; `tarjeta(t)`, la caja de la tarjeta que lleva ese título.
+const MOVIL = {
+  scan: { ancho: 560, alto: 1000, caja: `tarjeta("Nueva búsqueda")` },
+  leads: { ancho: 905, alto: 900, caja: `(() => { const t = tabla(); return { x: t.left, y: t.top, right: col("Estado") - 4, bottom: fila(7) }; })()` },
+  call: { ancho: 860, alto: 900, caja: `(() => { const a = texto("Apertura"), b = texto("Cierre"), p = tarjetaDe(a).getBoundingClientRect(), u = tarjetaDe(b).getBoundingClientRect(); const h = [...document.querySelectorAll("h1, h2")].find((e) => e.offsetParent && e.textContent.includes("Carmen Vidal")).getBoundingClientRect(); return { x: p.left - 18, y: h.top - 18, right: p.right + 18, bottom: u.bottom + 18 }; })()` },
+  email: { ancho: 1060, alto: 900, caja: `(() => { const t = tabla(); return { x: t.left, y: t.top, right: col("Último envío") - 4, bottom: fila(7) }; })()` },
+  agenda: { ancho: 880, alto: 900, caja: `(() => { const v = tarjeta("Vencidos"), h = tarjeta("Hoy"); const x = Math.min(...[...document.querySelectorAll("button")].filter((e) => e.offsetParent && e.textContent.trim().startsWith("Otro día")).map((e) => e.getBoundingClientRect().left)); return { x: v.left - 14, y: v.top - 14, right: x - 8, bottom: h.bottom + 14 }; })()` },
+};
+const AYUDAS = `
+  const texto = (t) => [...document.querySelectorAll("h1, h2, h3, h4, p, span")].filter((e) => e.offsetParent && !e.closest("aside")?.querySelector("nav")).filter((e) => e.textContent.trim() === t || e.firstChild?.textContent?.trim() === t).sort((a, b) => ancho(b) - ancho(a))[0];
+  const ancho = (e) => tarjetaDe(e)?.offsetWidth ?? 0;
+  const tarjetaDe = (e) => { for (let x = e; x && x !== document.body; x = x.parentElement) { const s = getComputedStyle(x); if (parseFloat(s.borderTopLeftRadius) >= 12 && x.offsetWidth > 200 && !/rgba\\(0, 0, 0, 0\\)|transparent/.test(s.backgroundColor)) return x; } };
+  const tarjeta = (t) => { const b = tarjetaDe(texto(t)).getBoundingClientRect(); return { x: b.left, y: b.top, left: b.left, top: b.top, right: b.right, bottom: b.bottom }; };
+  const tabla = () => tarjetaDe(document.querySelector("table")).getBoundingClientRect();
+  const fila = (n) => document.querySelectorAll("tbody tr")[n - 1].getBoundingClientRect().bottom - 1;
+  const col = (t) => [...document.querySelectorAll("th")].find((e) => e.textContent.trim() === t).getBoundingClientRect().left;
+`;
+// El aviso de los seguimientos tapa 56 px y sale en todas: fuera antes de la foto.
+const QUITAR_AVISO = `document.querySelector('[aria-label="Ocultar el aviso hasta mañana"]')?.click()`;
 // Cada recorte abre su pantalla de cero, pulsa lo que diga `pulsar` —por el
 // texto visible, en orden— y recorta la tarjeta que lleva `titulo`, o el panel
 // lateral que empieza por la tarjeta de `panel`.
 const RECORTES = [
   // Más estrecha que la app entera: la web la pone en una celda de 520 px, y a
   // lo ancho de Resultados las barras salían de un dedo de alto.
-  { nombre: "horas", vista: "embudo", titulo: "A qué hora contestan más", ancho: 1080 },
+  { nombre: "horas", vista: "embudo", titulo: "A qué hora contestan más", ancho: 700 },
   { nombre: "hoy", vista: "agenda", titulo: "Hoy" },
   // La ficha de un negocio con web mala: sus fallos y sus señales.
   { nombre: "suweb", vista: "leads", pulsar: ["Web mala", "Asador Casa Julián"], titulo: "Su web" },
@@ -173,6 +204,25 @@ async function abrir(vista, tema, alto, ancho = ANCHO) {
   await cdp("Emulation.setDeviceMetricsOverride", { width: ancho, height: alto, deviceScaleFactor: DENSIDAD, mobile: false });
   await cdp("Page.navigate", { url: `http://localhost:${puertoWeb}/?vista=${vista}&tema=${tema}` });
   await espera(4500);
+  await evaluar(QUITAR_AVISO);
+  await espera(500);
+}
+
+/** Pulsa lo de `PULSAR` y quita el foco, que dejaba un anillo en la foto. */
+async function preparar(vista) {
+  for (const t of PULSAR[vista] ?? []) {
+    if (!(await evaluar(pulsar(t)))) throw new Error(`${vista}: no encuentro «${t}» para pulsar`);
+    await espera(700);
+  }
+  if (ESCRIBIR[vista]) {
+    const [hueco, texto] = ESCRIBIR[vista];
+    await evaluar(`document.querySelector('input[placeholder="${hueco}"]').focus()`);
+    await cdp("Input.insertText", { text: texto });
+    await espera(500);
+    for (const type of ["keyDown", "keyUp"]) await cdp("Input.dispatchKeyEvent", { type, key: "Escape", code: "Escape", windowsVirtualKeyCode: 27 });
+  }
+  await evaluar(`document.activeElement?.blur()`);
+  await espera(300);
 }
 
 try {
@@ -214,8 +264,8 @@ try {
     let altoDeLaVista = null;
     for (const tema of TEMAS) {
       await abrir(vista, tema, altoDeLaVista ?? ALTO);
-      // El alto limpio más cercano a 1000: 1000, 998, 1002… hasta ±200 (Hoy, sin
-      // versalitas desde la 1.16.6, ya no cabía en ±140).
+      await preparar(vista);
+      // El alto limpio más cercano a 690: 690, 688, 692… hasta ±200.
       let elegido = altoDeLaVista;
       for (let d = 0; d <= 200 && elegido === null; d += 2) {
         for (const alto of d ? [ALTO - d, ALTO + d] : [ALTO]) {
@@ -241,7 +291,18 @@ try {
       await espera(500);
       const { data } = await cdp("Page.captureScreenshot", { format: "png" });
       writeFileSync(join(WEB, `fuentes/capturas/${vista}-${tema}.png`), Buffer.from(data, "base64"));
-      console.log(`  ${vista}-${tema}: 3840×${Math.round(elegido * DENSIDAD)}`);
+      console.log(`  ${vista}-${tema}: ${ANCHO * DENSIDAD}×${Math.round(elegido * DENSIDAD)}`);
+    }
+    if (process.env.MOVIL === "no") continue;
+    const movil = MOVIL[vista];
+    for (const tema of TEMAS) {
+      await abrir(vista, tema, movil.alto, movil.ancho);
+      await preparar(vista);
+      const c = await evaluar(`(() => { ${AYUDAS} const c = ${movil.caja}; return { x: c.x, y: c.y, width: c.right - c.x, height: c.bottom - c.y }; })()`);
+      if (!c) throw new Error(`${vista}-movil: no encuentro el trozo`);
+      const foto = await cdp("Page.captureScreenshot", { format: "png", clip: { ...c, scale: 1.25 } });
+      writeFileSync(join(WEB, `fuentes/capturas/${vista}-movil-${tema}.png`), Buffer.from(foto.data, "base64"));
+      console.log(`  ${vista}-movil-${tema}: ${Math.round(c.width)}×${Math.round(c.height)} px CSS`);
     }
   }
 
@@ -253,7 +314,7 @@ try {
       : RECORTES;
   for (const r of recortes) {
     for (const tema of TEMAS) {
-      await abrir(r.vista, tema, 1300, r.ancho);
+      await abrir(r.vista, tema, 1300, r.ancho ?? ANCHO_RECORTES);
       for (const texto of r.pulsar ?? []) {
         if (!(await evaluar(pulsar(texto)))) throw new Error(`${r.nombre}: no encuentro «${texto}» para pulsar`);
         await espera(1500);

@@ -1,193 +1,316 @@
 {
   "app": {
-    "hoy-claro": {
-      "width": 3840,
-      "height": 2746,
-      "anchos": [
-        960,
-        1600,
-        2400,
-        3840
-      ]
-    },
-    "hoy-oscuro": {
-      "width": 3840,
-      "height": 2746,
-      "anchos": [
-        960,
-        1600,
-        2400,
-        3840
-      ]
-    },
-    "hoy": {
-      "width": 3840,
-      "height": 2746,
-      "anchos": [
-        960,
-        1600,
-        2400,
-        3840
-      ]
-    },
     "scan-claro": {
-      "width": 3840,
-      "height": 2400,
+      "width": 2640,
+      "height": 1656,
       "anchos": [
-        960,
-        1600,
-        2400,
-        3840
+        700,
+        1000,
+        1400,
+        1900,
+        2640
       ]
     },
     "scan-oscuro": {
-      "width": 3840,
-      "height": 2400,
+      "width": 2640,
+      "height": 1656,
       "anchos": [
-        960,
-        1600,
-        2400,
-        3840
+        700,
+        1000,
+        1400,
+        1900,
+        2640
       ]
     },
     "scan": {
-      "width": 3840,
-      "height": 2400,
+      "width": 2640,
+      "height": 1656,
       "anchos": [
-        960,
-        1600,
-        2400,
-        3840
+        700,
+        1000,
+        1400,
+        1900,
+        2640
+      ]
+    },
+    "scan-movil-claro": {
+      "width": 1284,
+      "height": 1302,
+      "anchos": [
+        700,
+        1000,
+        1284
+      ]
+    },
+    "scan-movil-oscuro": {
+      "width": 1284,
+      "height": 1302,
+      "anchos": [
+        700,
+        1000,
+        1284
+      ]
+    },
+    "scan-movil": {
+      "width": 1284,
+      "height": 1302,
+      "anchos": [
+        700,
+        1000,
+        1284
       ]
     },
     "call-claro": {
-      "width": 3840,
-      "height": 2400,
+      "width": 2640,
+      "height": 1694,
       "anchos": [
-        960,
-        1600,
-        2400,
-        3840
+        700,
+        1000,
+        1400,
+        1900,
+        2640
       ]
     },
     "call-oscuro": {
-      "width": 3840,
-      "height": 2400,
+      "width": 2640,
+      "height": 1694,
       "anchos": [
-        960,
-        1600,
-        2400,
-        3840
+        700,
+        1000,
+        1400,
+        1900,
+        2640
       ]
     },
     "call": {
-      "width": 3840,
-      "height": 2400,
+      "width": 2640,
+      "height": 1694,
       "anchos": [
-        960,
-        1600,
-        2400,
-        3840
+        700,
+        1000,
+        1400,
+        1900,
+        2640
+      ]
+    },
+    "call-movil-claro": {
+      "width": 1284,
+      "height": 1973,
+      "anchos": [
+        700,
+        1000,
+        1284
+      ]
+    },
+    "call-movil-oscuro": {
+      "width": 1284,
+      "height": 1973,
+      "anchos": [
+        700,
+        1000,
+        1284
+      ]
+    },
+    "call-movil": {
+      "width": 1284,
+      "height": 1973,
+      "anchos": [
+        700,
+        1000,
+        1284
       ]
     },
     "leads-claro": {
-      "width": 3840,
-      "height": 2400,
+      "width": 2640,
+      "height": 1714,
       "anchos": [
-        960,
-        1600,
-        2400,
-        3840
+        700,
+        1000,
+        1400,
+        1900,
+        2640
       ]
     },
     "leads-oscuro": {
-      "width": 3840,
-      "height": 2400,
+      "width": 2640,
+      "height": 1714,
       "anchos": [
-        960,
-        1600,
-        2400,
-        3840
+        700,
+        1000,
+        1400,
+        1900,
+        2640
       ]
     },
     "leads": {
-      "width": 3840,
-      "height": 2400,
+      "width": 2640,
+      "height": 1714,
       "anchos": [
-        960,
-        1600,
-        2400,
-        3840
+        700,
+        1000,
+        1400,
+        1900,
+        2640
+      ]
+    },
+    "leads-movil-claro": {
+      "width": 1440,
+      "height": 1332,
+      "anchos": [
+        700,
+        1000,
+        1440
+      ]
+    },
+    "leads-movil-oscuro": {
+      "width": 1440,
+      "height": 1332,
+      "anchos": [
+        700,
+        1000,
+        1440
+      ]
+    },
+    "leads-movil": {
+      "width": 1440,
+      "height": 1332,
+      "anchos": [
+        700,
+        1000,
+        1440
       ]
     },
     "agenda-claro": {
-      "width": 3840,
-      "height": 2400,
+      "width": 2640,
+      "height": 1430,
       "anchos": [
-        960,
-        1600,
-        2400,
-        3840
+        700,
+        1000,
+        1400,
+        1900,
+        2640
       ]
     },
     "agenda-oscuro": {
-      "width": 3840,
-      "height": 2400,
+      "width": 2640,
+      "height": 1430,
       "anchos": [
-        960,
-        1600,
-        2400,
-        3840
+        700,
+        1000,
+        1400,
+        1900,
+        2640
       ]
     },
     "agenda": {
-      "width": 3840,
-      "height": 2400,
+      "width": 2640,
+      "height": 1430,
       "anchos": [
-        960,
-        1600,
-        2400,
-        3840
+        700,
+        1000,
+        1400,
+        1900,
+        2640
+      ]
+    },
+    "agenda-movil-claro": {
+      "width": 1569,
+      "height": 1273,
+      "anchos": [
+        700,
+        1000,
+        1400,
+        1569
+      ]
+    },
+    "agenda-movil-oscuro": {
+      "width": 1569,
+      "height": 1273,
+      "anchos": [
+        700,
+        1000,
+        1400,
+        1569
+      ]
+    },
+    "agenda-movil": {
+      "width": 1569,
+      "height": 1273,
+      "anchos": [
+        700,
+        1000,
+        1400,
+        1569
       ]
     },
     "email-claro": {
-      "width": 3840,
-      "height": 2400,
+      "width": 2640,
+      "height": 1594,
       "anchos": [
-        960,
-        1600,
-        2400,
-        3840
+        700,
+        1000,
+        1400,
+        1900,
+        2640
       ]
     },
     "email-oscuro": {
-      "width": 3840,
-      "height": 2400,
+      "width": 2640,
+      "height": 1594,
       "anchos": [
-        960,
-        1600,
-        2400,
-        3840
+        700,
+        1000,
+        1400,
+        1900,
+        2640
       ]
     },
     "email": {
-      "width": 3840,
-      "height": 2400,
+      "width": 2640,
+      "height": 1594,
       "anchos": [
-        960,
-        1600,
-        2400,
-        3840
+        700,
+        1000,
+        1400,
+        1900,
+        2640
+      ]
+    },
+    "email-movil-claro": {
+      "width": 1473,
+      "height": 1332,
+      "anchos": [
+        700,
+        1000,
+        1473
+      ]
+    },
+    "email-movil-oscuro": {
+      "width": 1473,
+      "height": 1332,
+      "anchos": [
+        700,
+        1000,
+        1473
+      ]
+    },
+    "email-movil": {
+      "width": 1473,
+      "height": 1332,
+      "anchos": [
+        700,
+        1000,
+        1473
       ]
     }
   },
   "recortes": {
     "horas": {
-      "width": 2275,
-      "height": 600,
+      "width": 1363,
+      "height": 643,
       "anchos": [
-        1138,
-        2275
+        682,
+        1363
       ]
     },
     "hoy": {

@@ -59,8 +59,8 @@ salen de ninguna base real. Estas imágenes son públicas: no se capturan nunca
 con datos de un usuario.
 
 ```powershell
-node scripts/capturas.mjs   # compila la app y la fotografía a 3840 px (4K)
-node scripts/imagenes.mjs   # AVIF y WebP hasta 3840, recortes redondeados, iconos
+node scripts/capturas.mjs   # compila la app y la fotografía con la ventana a 1100 px, para que se lea
+node scripts/imagenes.mjs   # AVIF y WebP recortes redondeados, iconos
 node scripts/og.mjs         # la tarjeta de 1200×630 para WhatsApp, LinkedIn o X
 npm run build
 ```

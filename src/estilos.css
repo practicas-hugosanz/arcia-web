@@ -1068,35 +1068,6 @@ button {
   transform-origin: 50% 0%;
   will-change: transform;
 }
-/* En el móvil la ventana entera no se ve: son 1.600 px de app metidos en 358,
-   con el texto de la interfaz a 3 px. Así que ahí se enseña un trozo de la
-   pantalla Hoy, recortado por sus propios bordes, sin ninguna palabra partida.
-   Es la columna de la derecha: «Últimos 30 días», «Próximos siete días» y
-   «Últimas respuestas», que se entienden solas. Sale al 80 % de su tamaño.
-   Se hace desplazando la imagen de siempre dentro del marco, que ya recorta,
-   y no con un recorte nuevo. Las medidas son píxeles de la captura de 3840 ×
-   2746 (`fuentes/capturas/hoy-claro.png`): las tres tarjetas van de x 2736 a
-   3728 y de y 328 a 1405, y se dejan 40 px de aire alrededor. Así que el
-   marco enseña 1072 × 1157, la imagen mide 3840/1072 del marco, y el
-   `translate` (en % de la propia imagen) lleva la esquina 2696, 288 al origen.
-   Si se rehacen las capturas y Hoy cambia, estas cifras se vuelven a medir:
-   la portada del 07/12 enseñaba palabras partidas porque apuntaban a una
-   tarjeta de una captura anterior. */
-@media (max-width: 767px) {
-  .escaparate-ventana {
-    position: relative;
-    aspect-ratio: 1072 / 1157;
-  }
-  .escaparate-ventana img {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 358.21%;
-    max-width: none;
-    transform: translate(-70.21%, -10.49%);
-  }
-}
-
 /* --- Pruebas y comparación ---------------------------------------------- */
 
 .frente {
@@ -2081,8 +2052,8 @@ button {
   align-items: center;
   padding-block: 96px 48px;
 }
-/* La pantalla, grande: es la app entera a 1600 px, y a la mitad de la página
-   no se leía nada (él, 2026-11-18). El texto se queda en una columna estrecha
+/* La pantalla, grande: a la mitad de la página no se leía nada (él,
+   2026-11-18). El texto se queda en una columna estrecha
    y la pantalla crece hacia la derecha hasta casi el borde de la ventana. */
 .pasos.fijada .pasos-rejilla {
   display: grid;
@@ -2150,8 +2121,19 @@ button {
   display: grid;
   grid-template-areas: "vista";
 }
+/* En un portátil bajo, la pantalla entera cabe en la ventana: es más alta que
+   antes (1.100 × 714) y por abajo se salía. */
+@media (max-height: 800px) {
+  .pasos.fijada {
+    padding-block: 72px 24px;
+  }
+  .visor-vista {
+    max-width: calc((100dvh - 96px) * 1.54);
+  }
+}
 .visor-vista {
   grid-area: vista;
+  align-self: center;
   opacity: 0;
   transform: translateY(24px) scale(0.98);
   transition:
@@ -2543,12 +2525,101 @@ button {
 .local-lista a {
   color: var(--brand-ink);
 }
+/* Los proveedores pasan despacio de derecha a izquierda, con su logo. Son dos
+   listas iguales seguidas: al moverse el ancho de una, la otra está justo donde
+   empezó la primera y no se nota la vuelta. Se para al pasar por encima. */
 .proveedores {
-  margin-top: 32px;
+  margin-top: 40px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+}
+.proveedores-cinta {
+  display: flex;
+  width: max-content;
+  animation: cinta 48s linear infinite;
+}
+.proveedores:hover .proveedores-cinta {
+  animation-play-state: paused;
+}
+.proveedores ul {
+  display: flex;
+  gap: 12px;
+  padding-right: 12px;
 }
 .proveedores li {
-  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 24px;
+  border-radius: 999px;
+  border: 1px solid var(--line-soft);
+  background: var(--surface);
   color: var(--fg);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.proveedores .i {
+  width: 24px;
+  height: 24px;
+}
+@keyframes cinta {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (max-width: 767px) {
+  .proveedores {
+    margin-top: 28px;
+  }
+  .proveedores-cinta {
+    animation-duration: 36s;
+  }
+  .proveedores li {
+    padding: 12px 18px;
+    font-size: 1rem;
+  }
+}
+/* Sin movimiento, todos a la vista y una sola vez. */
+@media (prefers-reduced-motion: reduce) {
+  .proveedores {
+    padding-inline: var(--gutter);
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .proveedores-cinta {
+    width: auto;
+    max-width: var(--ancho);
+    margin-inline: auto;
+    animation: none;
+  }
+  .proveedores ul {
+    flex-wrap: wrap;
+    padding-right: 0;
+  }
+  .proveedores ul + ul {
+    display: none;
+  }
+}
+/* «Una llamada, una tecla»: el texto arriba y la pantalla debajo, a casi su
+   tamaño. A media página no se leía nada (él, 2026-12-15). */
+.llamada-texto {
+  display: grid;
+  gap: 28px;
+}
+.llamada-texto .teclas {
+  margin-top: 0;
+}
+.llamada-ventana {
+  margin-top: clamp(32px, 4vw, 48px);
+}
+@media (min-width: 1024px) {
+  .llamada-texto {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+    gap: 64px;
+    align-items: end;
+  }
 }
 .ia-destacada-titulo {
   display: flex;
@@ -2759,17 +2830,21 @@ body[data-pagina="tus-datos"] .otras-lista [data-pagina="tus-datos"] {
   color: var(--fg);
 }
 @media (max-width: 767px) {
+  .celda-agenda .celda-recorte img {
+    border-radius: 14px;
+  }
+  /* En dos columnas: en una, el pie medía casi dos pantallas. */
   .pie-funciones {
-    flex-direction: column;
-    gap: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 20px;
+    margin-top: 12px;
+    padding-top: 12px;
   }
   .pie-funciones a {
     display: block;
     padding-block: 10px;
     color: var(--fg-muted);
-  }
-  .teclas {
-    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -3044,8 +3119,10 @@ body[data-pagina="tus-datos"] .otras-lista [data-pagina="tus-datos"] {
     line-height: 0;
   }
   .pie-enlaces {
-    flex-direction: column;
-    gap: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 20px;
+    width: 100%;
     margin-left: 0;
   }
   .pie-enlaces a {
@@ -3520,15 +3597,18 @@ body[data-pagina="tus-datos"] .otras-lista [data-pagina="tus-datos"] {
     background: var(--surface);
     scroll-snap-align: start;
   }
-  .pasos:not(.fijada) .paso-imagen {
-    margin-top: auto;
-    padding-top: 16px;
-    border: 0;
-    background: transparent;
-    box-shadow: none;
+  /* La foto, de lado a lado de la tarjeta: con margen perdía un sexto. */
+  .pasos:not(.fijada) .paso {
+    overflow: hidden;
   }
-  .pasos:not(.fijada) .paso-imagen img {
-    border-radius: 12px;
-    border: 1px solid var(--line-soft);
+  .pasos:not(.fijada) .paso-imagen {
+    flex: 1;
+    margin: 20px -18px -18px;
+    border: 0;
+    border-top: 1px solid var(--line-soft);
+    border-radius: 0;
+    /* El fondo de la app: lo que sobra bajo las cortas parece la propia pantalla. */
+    background: var(--canvas);
+    box-shadow: none;
   }
 }

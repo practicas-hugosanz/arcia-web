@@ -61,8 +61,11 @@
     ["Autoescuela Semáforo Verde", "Autoescuela", "Sevilla", "41003", "954", 4.4, 152, "vendido", null],
     ["Panadería La Espiga", "Panadería", "Salamanca", "37002", "923", 4.5, 118, "rechazado", null],
     ["Fisioterapia Núcleo", "Fisioterapeuta", "Bilbao", "48005", "944", 4.9, 76, "nuevo", "Iker"],
+    ["Cerrajería Puente Viejo", "Cerrajería", "Toledo", "45001", "925", 4.7, 84, "nuevo", null],
+    ["Restaurante El Candil", "Restaurante", "Córdoba", "14003", "957", 4.6, 239, "contactado", "Rosa"],
+    ["Tapicería Salas", "Tapicería", "Murcia", "30004", "968", 4.8, 45, "nuevo", null],
   ];
-  const calles = ["Calle del Olmo", "Avenida de la Estación", "Calle Mayor", "Plaza del Carmen", "Calle Real", "Paseo de la Ribera", "Calle San Roque", "Calle Nueva", "Calle del Puerto"];
+  const calles = ["Calle del Olmo", "Avenida de la Estación", "Calle Mayor", "Plaza del Carmen", "Calle Real", "Paseo de la Ribera", "Calle San Roque", "Calle Nueva", "Calle del Puerto", "Calle de la Plata", "Calle del Horno", "Calle Ancha"];
   const plano = (s) => s.toLowerCase().normalize("NFD").replace(/[^a-z]/g, "");
 
   // Dos con web, y mala: es lo que enseña la ficha con sus fallos y señales.
@@ -99,7 +102,7 @@
       reviews_count: reviews,
       // Prefijo de su provincia y un bloque 00 que no se reparte a negocios.
       phone: "+34 " + prefijo + "00" + String(1203 + i * 457).padStart(4, "0"),
-      email: i % 2 ? "hola@" + plano(name).slice(0, 18) + ".test" : null,
+      email: i % 4 === 2 ? null : "hola@" + plano(name).split(" ")[0].slice(0, 14) + ".test",
       address: calles[i] + " " + (i * 7 + 4) + ", " + cp + " " + city,
       city,
       maps_url: null,
@@ -261,9 +264,9 @@
       ],
       queSeVende: [],
       porNicho: [
-        { clave: "Peluquería · Madrid", encontrados: 96, aptos: 51, contactables: 33, citas: 6, ventas: 3, euros: 2400, citasPorCien: 18.2 },
-        { clave: "Floristería · Valencia", encontrados: 74, aptos: 40, contactables: 26, citas: 4, ventas: 1, euros: 790, citasPorCien: 15.4 },
-        { clave: "Taller mecánico · Zaragoza", encontrados: 61, aptos: 28, contactables: 19, citas: 2, ventas: 1, euros: 850, citasPorCien: 10.5 },
+        { clave: "Peluquería", encontrados: 96, aptos: 51, contactables: 33, citas: 6, ventas: 3, euros: 2400, citasPorCien: 18.2 },
+        { clave: "Floristería", encontrados: 74, aptos: 40, contactables: 26, citas: 4, ventas: 1, euros: 790, citasPorCien: 15.4 },
+        { clave: "Taller mecánico", encontrados: 61, aptos: 28, contactables: 19, citas: 2, ventas: 1, euros: 850, citasPorCien: 10.5 },
       ],
       porCiudad: [
         { clave: "Madrid", encontrados: 168, aptos: 78, contactables: 52, citas: 8, ventas: 3, euros: 2400, citasPorCien: 15.4 },
@@ -361,6 +364,7 @@
         const plurales = {
           "Peluquería": "peluquerías", "Taller mecánico": "talleres mecánicos", "Floristería": "floristerías",
           "Restaurante": "restaurantes", "Dentista": "dentistas", "Carpintería": "carpinterías",
+          "Cerrajería": "cerrajerías", "Tapicería": "tapicerías",
           "Autoescuela": "autoescuelas", "Panadería": "panaderías", "Fisioterapeuta": "fisioterapeutas",
         };
         const lead = leads.find((l) => l.id === (args && args.id));

@@ -4,7 +4,7 @@
 //   node scripts/capturas.mjs   # antes, si cambia la app: saca las capturas
 //   node scripts/imagenes.mjs
 //
-// Lee `fuentes/capturas/<vista>-<tema>.png` (3840 px) y
+// Lee `fuentes/capturas/<vista>[-movil]-<tema>.png` y
 // `fuentes/recortes/<nombre>-<tema>.png`, y escribe en `public/`:
 //   img/app/<vista>-<tema>-<ancho>.{avif,webp}    capturas enteras
 //   img/app/<recorte>-<tema>-<ancho>.{avif,webp}  tarjetas sueltas, con las
@@ -15,7 +15,7 @@
 // para que el navegador reserve el hueco y no salte nada al cargar (CLS).
 
 import sharp from "sharp";
-import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -28,11 +28,11 @@ mkdirSync(resolve(SALIDA, "img/app"), { recursive: true });
 mkdirSync(resolve(SALIDA, "fonts"), { recursive: true });
 mkdirSync(resolve(WEB, "src"), { recursive: true });
 
-const VISTAS = ["hoy", "scan", "call", "leads", "agenda", "email"];
+const VISTAS = ["scan", "call", "leads", "agenda", "email"].flatMap((v) => [v, `${v}-movil`]);
 const TEMAS = ["claro", "oscuro"];
-// Hasta 4K: el navegador elige por `sizes` y la densidad de la pantalla, así
-// que un móvil no se baja nunca la de 3840.
-const ANCHOS = [960, 1600, 2400, 3840];
+// El navegador elige por `sizes` y la densidad de la pantalla. Además de estos,
+// siempre sale el ancho entero de la captura.
+const ANCHOS = [700, 1000, 1400, 1900];
 const NOMBRES_RECORTE = ["horas", "hoy", "suweb", "enlace", "bandeja"];
 
 const medidas = { app: {}, recortes: {} };
@@ -45,11 +45,13 @@ async function escribir(imagen, base, ancho) {
   ]);
 }
 
+// Fuera las de antes: si cambian los anchos, las viejas se publicaban igual.
+for (const f of readdirSync(resolve(SALIDA, "img/app"))) rmSync(resolve(SALIDA, "img/app", f));
 for (const vista of VISTAS) {
   for (const tema of TEMAS) {
     const img = sharp(resolve(CAPTURAS, `${vista}-${tema}.png`));
     const { width, height } = await img.metadata();
-    const anchos = ANCHOS.filter((a) => a <= width);
+    const anchos = [...ANCHOS.filter((a) => a < width * 0.9), width];
     medidas.app[`${vista}-${tema}`] = { width, height, anchos };
     for (const ancho of anchos) await escribir(img, resolve(SALIDA, `img/app/${vista}-${tema}`), ancho);
   }
