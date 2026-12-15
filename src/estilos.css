@@ -349,6 +349,43 @@ button {
   align-items: center;
   min-height: 44px;
 }
+/* Al bajar se queda solo el símbolo, y arriba del todo vuelve la palabra, como
+   al plegar el panel de la app: el símbolo no se mueve y la palabra se apaga.
+   No cambia de ancho, para que los enlaces del centro no bailen. */
+.nav-marca {
+  position: relative;
+}
+.nav-palabra {
+  clip-path: inset(0 0 0 45.5%);
+  transition:
+    opacity 0.2s ease 0.075s,
+    transform 0.32s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.nav-simbolo {
+  position: absolute;
+  left: 0;
+  clip-path: inset(0 54.5% 0 0);
+}
+.nav-palabra,
+.nav-simbolo {
+  display: block;
+}
+.nav-palabra img,
+.nav-simbolo img {
+  display: block;
+}
+.con-fondo .nav-palabra {
+  opacity: 0;
+  transform: translateX(-12px);
+  transition:
+    opacity 0.15s ease,
+    transform 0.32s cubic-bezier(0.32, 0.72, 0, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .con-fondo .nav-palabra {
+    transform: none;
+  }
+}
 .nav-enlaces {
   display: flex;
   gap: 4px;
