@@ -122,9 +122,9 @@ function trozoMovil(m: Medidas, resto: string): Medida | undefined {
   return nombre ? m.app[`${nombre}-movil`] : undefined;
 }
 
-/** El logo de un proveedor de IA, en línea: los mismos que enseña la app. */
+/** El logo de un proveedor de IA, en línea: el símbolo, o la palabra si acaba en «-text». */
 const logoIa = (nombre: string) =>
-  readFileSync(resolve(RAIZ, `partes/ia/${nombre}.svg`), "utf8").trim().replace("<svg ", '<svg class="i" aria-hidden="true" focusable="false" ');
+  readFileSync(resolve(RAIZ, `partes/ia/${nombre}.svg`), "utf8").trim().replace("<svg ", `<svg class="${/-(text|brand)$/.test(nombre) ? "palabra" : "i"}" ` + 'aria-hidden="true" focusable="false" ');
 
 /** El SVG de Phosphor, en línea: sin peticiones y sin depender de JavaScript. */
 function icono(nombre: string): string {

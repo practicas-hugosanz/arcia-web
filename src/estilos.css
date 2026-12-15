@@ -2542,7 +2542,9 @@ button {
 .proveedores:hover .proveedores-cinta {
   animation-play-state: paused;
 }
-/* El logo, grande y suelto: en píldoras parecían botones (él, 2026-12-15). */
+/* El logo entero de cada marca, grande y suelto: ni en píldoras, que parecían
+   botones, ni el símbolo con el nombre en nuestra letra (él, 2026-12-15). Las
+   que no llevan símbolo en su logo (Anthropic, Google, Groq, Kimi) van sin él. */
 .proveedores ul {
   display: flex;
   flex: none;
@@ -2555,17 +2557,17 @@ button {
 .proveedores li {
   display: inline-flex;
   align-items: center;
-  gap: 18px;
+  gap: 14px;
+  position: relative;
   color: var(--fg);
-  font-family: var(--font-display);
-  font-size: 1.625rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
 }
-.proveedores .i {
-  width: 56px;
-  height: 56px;
+.proveedores svg {
+  flex: none;
+  width: auto;
+  height: 52px;
+}
+.proveedores .palabra {
+  height: 38px;
 }
 @keyframes cinta {
   to {
@@ -2584,12 +2586,13 @@ button {
     padding-right: 44px;
   }
   .proveedores li {
-    gap: 14px;
-    font-size: 1.375rem;
+    gap: 11px;
   }
-  .proveedores .i {
-    width: 46px;
-    height: 46px;
+  .proveedores svg {
+    height: 42px;
+  }
+  .proveedores .palabra {
+    height: 31px;
   }
 }
 /* Sin movimiento, todos a la vista y una sola vez. */
