@@ -39,10 +39,11 @@ if (nav) {
   });
 }
 
-/* --- El menú de la cabecera ----------------------------------------------- */
-// Se cierra al pulsar fuera, al elegir, con Escape y cuando el foco sale.
+/* --- «Cómo funciona» y el menú del móvil ---------------------------------- */
+// Con ratón, «Cómo funciona» lo abre el CSS al pasar; esto es para el dedo y el
+// teclado. Se cierran al pulsar fuera, al elegir, con Escape y al salir el foco.
 for (const grupo of document.querySelectorAll<HTMLElement>("[data-desplegable]")) {
-  const boton = grupo.querySelector<HTMLButtonElement>(".nav-abrir");
+  const boton = grupo.querySelector<HTMLButtonElement>("button[aria-expanded]");
   if (!boton) continue;
   const poner = (abierto: boolean) => {
     grupo.toggleAttribute("data-abierto", abierto);
@@ -63,7 +64,7 @@ for (const grupo of document.querySelectorAll<HTMLElement>("[data-desplegable]")
   });
   // La página en la que se está, marcada.
   const aqui = location.pathname.replace(/\.html$/, "").replace(/\/$/, "");
-  for (const a of grupo.querySelectorAll<HTMLAnchorElement>(".nav-panel a")) {
+  for (const a of grupo.querySelectorAll<HTMLAnchorElement>("a")) {
     if (a.getAttribute("href") === aqui) a.setAttribute("aria-current", "page");
     // «Precio» y «Preguntas» llevan a la misma portada: sin soltar el foco, la
     // cabecera se quedaba encima de la sección a la que se acaba de ir.
@@ -270,8 +271,10 @@ if (suTienda) {
   const logo = $(`[data-tiendas]`) as HTMLTemplateElement | null;
   const icono = logo?.content.querySelector(`[data-tienda="${suTienda.id}"]`)?.innerHTML ?? "";
   for (const boton of $$<HTMLAnchorElement>("[data-descarga]")) {
+    // El de la cabecera solo dice «Descargar»: ahí no cabe el nombre entero.
+    const corto = (boton.querySelector("span")?.textContent ?? "").trim() === "Descargar";
     boton.removeAttribute("href");
     boton.classList.add("boton-proximamente");
-    boton.innerHTML = `${icono}<span>Próximamente en ${suTienda.nombre}</span>`;
+    boton.innerHTML = `${icono}<span>${corto ? "Próximamente" : `Próximamente en ${suTienda.nombre}`}</span>`;
   }
 }
