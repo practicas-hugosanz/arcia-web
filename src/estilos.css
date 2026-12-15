@@ -2487,6 +2487,10 @@ button {
 .pagina-cabecera + section {
   padding-top: clamp(16px, 3vw, 40px);
 }
+/* Con tan poco aire, la raya de «Tus datos» quedaba pegada al titular. */
+.pagina-cabecera + .local {
+  border-top: 0;
+}
 .filtros {
   padding-block: clamp(64px, 9vw, 120px);
 }
@@ -2494,7 +2498,7 @@ button {
   .filtros-lista {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  /* Son siete: el último se quedaba solo en su fila, con dos huecos al lado.
+  /* Cuando son siete, el último se quedaba solo en su fila, con dos huecos al lado.
      Ocupa la fila entera. */
   .filtros-lista > li:last-child:nth-child(3n + 1) {
     grid-column: 1 / -1;
