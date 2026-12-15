@@ -3258,6 +3258,10 @@ body[data-pagina="tus-datos"] .otras-lista [data-pagina="tus-datos"] {
   line-height: 1.4;
 }
 /* La tabla se desliza de lado en el móvil en vez de empujar la página. */
+/* «33 %» en una pieza: en el móvil el signo caía a la línea de abajo. */
+.guia-tabla td:not(:first-child) {
+  white-space: nowrap;
+}
 .guia-tabla {
   margin-top: 24px;
   overflow-x: auto;
