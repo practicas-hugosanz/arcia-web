@@ -3278,11 +3278,11 @@ body[data-pagina="tus-datos"] .otras-lista [data-pagina="tus-datos"] {
     display: none;
   }
 }
-/* La de precios deja fuera «Dónde» en el móvil (solo Arcia no es web: lo
-   dice el texto) y no parte una cifra de su moneda. */
+/* La de precios deja fuera «Gratis» en el móvil: lo que cubre cada una es lo
+   que explica el precio. Y no parte una cifra de su moneda. */
 @media (max-width: 639px) {
-  .guia-tabla-precios th:nth-child(2),
-  .guia-tabla-precios td:nth-child(2) {
+  .guia-tabla-precios th:nth-child(3),
+  .guia-tabla-precios td:nth-child(3) {
     display: none;
   }
 }
@@ -3339,6 +3339,15 @@ body[data-pagina="tus-datos"] .otras-lista [data-pagina="tus-datos"] {
   .guia-tabla td:not(:first-child) b {
     white-space: normal;
   }
+}
+/* Texto, no cifras: a la izquierda y en las líneas que haga falta. */
+.guia-tabla-precios th:nth-child(2),
+.guia-tabla-precios td:nth-child(2) {
+  text-align: left;
+  white-space: normal;
+}
+.guia-tabla-precios td:nth-child(3) {
+  white-space: nowrap;
 }
 /* Va después de las celdas: antes, sus 16 px ganaban a estos y la tabla no
    cabía en un teléfono. */
