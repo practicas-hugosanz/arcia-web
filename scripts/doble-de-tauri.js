@@ -208,8 +208,8 @@
     },
     get_hoy: {
       hayLeads: true, seguimientos: 3, interesados: 2, porAprobar: 4, porEscribir: 27, porLlamar: 83,
-      correosHoy: 9, llamadasHoy: 11, citasHoy: 1, topeCorreos: 40,
-      semana: [-6, -5, -4, -3, -2, -1, 0].map((d, i) => ({ dia: dia(d), correos: [12, 0, 8, 15, 22, 9, 9][i], llamadas: [6, 0, 9, 14, 7, 12, 11][i] })),
+      correosHoy: 9, llamadasHoy: 11, whatsappsHoy: 0, citasHoy: 1, topeCorreos: 40,
+      semana: [-6, -5, -4, -3, -2, -1, 0].map((d, i) => ({ dia: dia(d), correos: [12, 0, 8, 15, 22, 9, 9][i], llamadas: [6, 0, 9, 14, 7, 12, 11][i], whatsapps: 0 })),
     },
     get_agenda: {
       overdue: [Object.assign({}, leads[0], { next_action_at: dia(-1) + "T17:00:00" })],
