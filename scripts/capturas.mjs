@@ -79,7 +79,7 @@ const RECORTES = [
   { nombre: "suweb", vista: "leads", pulsar: ["Web mala", "Asador Casa Julián"], titulo: "Su web" },
   { nombre: "enlace", vista: "leads", pulsar: ["Peluquería Carmen Vidal", "Venta"], titulo: "Enlace para enseñársela" },
   // El panel «Pendiente» de Correos: el agente, las respuestas y las secuencias.
-  { nombre: "bandeja", vista: "email", pulsar: ["Pendiente"], panel: "Bandeja del agente" },
+  { nombre: "bandeja", vista: "email", pulsar: ["Pendiente"], panel: "Borradores automáticos" },
 ];
 
 const temporal = mkdtempSync(join(tmpdir(), "arcia-capturas-"));
