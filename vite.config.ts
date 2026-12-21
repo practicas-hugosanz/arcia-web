@@ -211,7 +211,7 @@ function datosEstructurados(html: string, pagina: string): string {
       "Modo llamada con el guion delante y un resultado por tecla",
       "Agenda de seguimientos y citas en tu calendario",
       "Correos en tanda desde tu propia cuenta",
-      "IA opcional con tu clave: web de muestra, guion y correos",
+      "IA propia en tu ordenador para el guion y los correos, u opcional con tu clave para la web de muestra",
       "Los leads se guardan en tu ordenador, no en un servidor nuestro",
     ],
     keywords: "prospección B2B, negocios sin web, clientes sin página web, Google Maps, llamadas en frío, leads locales",
